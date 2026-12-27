@@ -23,6 +23,22 @@ Původní BSP se dekompiloval na 981 brushů a 505 entit. Portovací úpravy zah
 - Mapa nemá `toolslightmapres` volume. Světla jsou upečená, ale kompilátor upozornil na suboptimální rozlišení lightmap.
 - Fyzikální hull se nepodařilo vytvořit pro dvě převedené entity (`unnamed_3_1306` a `unnamed_3_1308`). Zbytek kompilace doběhl úspěšně.
 
-## Otevření a spuštění
+## Přidání do CS2 a spuštění
 
-V CS2 Workshop Tools otevři addon `death_pool_port` a v Hammeru načti `maps/fy_death_pool.vmap`. Zkompilovanou mapu lze spustit příkazem `map fy_death_pool` v herní konzoli.
+Hotový runtime addon je připravený v [ZIP balíčku](dist/death_pool_port-runtime.zip). Na cílovém PC:
+
+1. Najdi instalační složku CS2 ve své Steam knihovně. Výchozí cesta bývá `Steam\steamapps\common\Counter-Strike Global Offensive`.
+2. Rozbal ZIP do podsložky `game\csgo_addons` uvnitř této složky. Výsledná cesta k mapě musí být například `...\Counter-Strike Global Offensive\game\csgo_addons\death_pool_port\maps\fy_death_pool.vpk`.
+3. Ve Steamu otevři **Knihovna → Counter-Strike 2 → Vlastnosti → Obecné → Možnosti spuštění** a vlož:
+
+   ```text
+   -addon death_pool_port +map fy_death_pool
+   ```
+
+4. Spusť CS2. Hra připojí addon a načte mapu `fy_death_pool`.
+
+Pokud už hra běží, po nastavení `-addon death_pool_port` ji restartuj. Potom můžeš mapu načíst kdykoli v konzoli příkazem `map fy_death_pool`. Konzoli případně zapni v **Nastavení → Klávesnice/myš → Toggle Console**. Pro spuštění hotové mapy nejsou Workshop Tools potřeba.
+
+## Otevření zdroje ve Workshop Tools
+
+Pro úpravy mapy otevři v CS2 Workshop Tools addon `death_pool_port` a v Hammeru načti `maps/fy_death_pool.vmap`. Po změnách zkompiluj VMAP znovu; runtime ZIP v `dist/` se po buildu musí také aktualizovat.
