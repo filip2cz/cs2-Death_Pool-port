@@ -1,0 +1,625 @@
+<!-- dmx encoding keyvalues2 4 format vmap 40 -->
+"$prefix_element$"
+{
+	"id" "elementid" "bc87e8c3-ca50-45f3-9268-98327d3caa58"
+	"map_asset_references" "string_array" 
+	[
+		"maps/prefabs/fy_death_pool/fy_death_pool_audio_prefab.vmap",
+		"maps/prefabs/fy_death_pool/fy_death_pool_cubemaps_prefab.vmap",
+		"maps/prefabs/fy_death_pool/fy_death_pool_environment_prefab.vmap",
+		"maps/prefabs/fy_death_pool/fy_death_pool_gameplay.vmap",
+		"maps/prefabs/fy_death_pool/fy_death_pool_lighting_prefab.vmap",
+		"maps/prefabs/fy_death_pool/fy_death_pool_nav_prefab.vmap"
+	]
+	"map_subasset_reference_types" "string_array" 
+	[
+	]
+	"map_subasset_reference_names" "string_array" 
+	[
+	]
+	"map_subasset_reference_counts" "int_array" 
+	[
+	]
+}
+"CMapRootElement"
+{
+	"id" "elementid" "fd439422-8f3d-4741-a91c-94943fbcd2d1"
+	"isprefab" "bool" "0"
+	"editorbuild" "int" "10924"
+	"editorversion" "int" "400"
+	"itemFile" "string" ""
+	"defaultcamera" "CStoredCamera"
+	{
+		"id" "elementid" "fb45308c-d86c-4070-b74d-726df58594e0"
+		"position" "vector3" "0 -1000 1000"
+		"lookat" "vector3" "0 0 0"
+	}
+
+	"3dcameras" "CStoredCameras"
+	{
+		"id" "elementid" "745cc9ac-fc41-4cd4-b878-faf638dbfd4a"
+		"activecamera" "int" "-1"
+		"cameras" "element_array" 
+		[
+		]
+	}
+
+	"world" "CMapWorld"
+	{
+		"id" "elementid" "ac5bdc58-d653-423e-afd0-22ca837ba39e"
+		"nodeID" "int" "1"
+		"referenceID" "uint64" "0x0"
+		"children" "element_array" 
+		[
+			"CMapPrefab"
+			{
+				"id" "elementid" "96c6c9b0-bc27-47c9-a686-ca0b4318dd39"
+				"nodeID" "int" "2"
+				"referenceID" "uint64" "0xbd632bf718be26ec"
+				"children" "element_array" 
+				[
+				]
+				"variableTargetKeys" "string_array" 
+				[
+				]
+				"variableNames" "string_array" 
+				[
+				]
+				"relayPlugData" "DmePlugList"
+				{
+					"id" "elementid" "60f01bfe-6f4b-4451-8f93-00a284e5fd35"
+					"names" "string_array" 
+					[
+					]
+					"dataTypes" "int_array" 
+					[
+					]
+					"plugTypes" "int_array" 
+					[
+					]
+					"descriptions" "string_array" 
+					[
+					]
+				}
+
+				"connectionsData" "element_array" 
+				[
+				]
+				"target" "element" ""
+				"variableOverrideNames" "string_array" 
+				[
+				]
+				"variableOverrideValues" "string_array" 
+				[
+				]
+				"origin" "vector3" "0 0 0"
+				"angles" "qangle" "0 0 0"
+				"scales" "vector3" "1 1 1"
+				"transformLocked" "bool" "0"
+				"transformPin" "DmElement"
+				{
+					"id" "elementid" "17080eb2-c671-44c6-8daf-d42647a80b0e"
+					"name" "string" "transformPin"
+					"referenceName" "string" ""
+					"targetReferenceID" "uint64" "0x0"
+					"offsetOrigin" "vector3" "0 0 0"
+					"offsetAngles" "qangle" "0 0 0"
+					"pinAngles" "bool" "1"
+					"twoWay" "bool" "0"
+				}
+
+				"force_hidden" "bool" "0"
+				"editorOnly" "bool" "0"
+				"customVisGroup" "string" ""
+				"randomSeed" "int" "1900675812"
+				"tintColor" "color" "255 255 255 255"
+				"visexclude" "bool" "0"
+				"targetMapPath" "string" "maps/prefabs/fy_death_pool/fy_death_pool_gameplay.vmap"
+				"targetName" "string" ""
+				"fixupEntityNames" "bool" "0"
+				"useTargetNameAsPrefix" "bool" "0"
+				"loadIfNested" "bool" "1"
+				"prefabRuntimeEntity" "bool" "0"
+				"loadAtRuntime" "bool" "0"
+			},
+			"CMapPrefab"
+			{
+				"id" "elementid" "1c4d55ae-5e20-489c-8b94-12545ddc3d8d"
+				"nodeID" "int" "3"
+				"referenceID" "uint64" "0xf7202590e1d01571"
+				"children" "element_array" 
+				[
+				]
+				"variableTargetKeys" "string_array" 
+				[
+				]
+				"variableNames" "string_array" 
+				[
+				]
+				"relayPlugData" "DmePlugList"
+				{
+					"id" "elementid" "7a3f8336-6480-4862-822b-605636fd75ad"
+					"names" "string_array" 
+					[
+					]
+					"dataTypes" "int_array" 
+					[
+					]
+					"plugTypes" "int_array" 
+					[
+					]
+					"descriptions" "string_array" 
+					[
+					]
+				}
+
+				"connectionsData" "element_array" 
+				[
+				]
+				"target" "element" ""
+				"variableOverrideNames" "string_array" 
+				[
+				]
+				"variableOverrideValues" "string_array" 
+				[
+				]
+				"origin" "vector3" "0 0 0"
+				"angles" "qangle" "0 0 0"
+				"scales" "vector3" "1 1 1"
+				"transformLocked" "bool" "0"
+				"transformPin" "DmElement"
+				{
+					"id" "elementid" "c84a8b3b-d27f-4286-8fe1-2cd29744f6fb"
+					"name" "string" "transformPin"
+					"referenceName" "string" ""
+					"targetReferenceID" "uint64" "0x0"
+					"offsetOrigin" "vector3" "0 0 0"
+					"offsetAngles" "qangle" "0 0 0"
+					"pinAngles" "bool" "1"
+					"twoWay" "bool" "0"
+				}
+
+				"force_hidden" "bool" "0"
+				"editorOnly" "bool" "0"
+				"customVisGroup" "string" ""
+				"randomSeed" "int" "404182333"
+				"tintColor" "color" "255 255 255 255"
+				"visexclude" "bool" "0"
+				"targetMapPath" "string" "maps/prefabs/fy_death_pool/fy_death_pool_environment_prefab.vmap"
+				"targetName" "string" ""
+				"fixupEntityNames" "bool" "0"
+				"useTargetNameAsPrefix" "bool" "0"
+				"loadIfNested" "bool" "1"
+				"prefabRuntimeEntity" "bool" "0"
+				"loadAtRuntime" "bool" "0"
+			},
+			"CMapPrefab"
+			{
+				"id" "elementid" "cc885322-34e3-4002-b77e-9a457dfe5f26"
+				"nodeID" "int" "4"
+				"referenceID" "uint64" "0x5fba360ccb7fcf64"
+				"children" "element_array" 
+				[
+				]
+				"variableTargetKeys" "string_array" 
+				[
+				]
+				"variableNames" "string_array" 
+				[
+				]
+				"relayPlugData" "DmePlugList"
+				{
+					"id" "elementid" "b1b7aa56-e600-40c4-a480-0e57c8343315"
+					"names" "string_array" 
+					[
+					]
+					"dataTypes" "int_array" 
+					[
+					]
+					"plugTypes" "int_array" 
+					[
+					]
+					"descriptions" "string_array" 
+					[
+					]
+				}
+
+				"connectionsData" "element_array" 
+				[
+				]
+				"target" "element" ""
+				"variableOverrideNames" "string_array" 
+				[
+				]
+				"variableOverrideValues" "string_array" 
+				[
+				]
+				"origin" "vector3" "0 0 0"
+				"angles" "qangle" "0 0 0"
+				"scales" "vector3" "1 1 1"
+				"transformLocked" "bool" "0"
+				"transformPin" "DmElement"
+				{
+					"id" "elementid" "ebdbf445-d9b4-403e-b82c-4beb9c220146"
+					"name" "string" "transformPin"
+					"referenceName" "string" ""
+					"targetReferenceID" "uint64" "0x0"
+					"offsetOrigin" "vector3" "0 0 0"
+					"offsetAngles" "qangle" "0 0 0"
+					"pinAngles" "bool" "1"
+					"twoWay" "bool" "0"
+				}
+
+				"force_hidden" "bool" "0"
+				"editorOnly" "bool" "0"
+				"customVisGroup" "string" ""
+				"randomSeed" "int" "1080596999"
+				"tintColor" "color" "255 255 255 255"
+				"visexclude" "bool" "0"
+				"targetMapPath" "string" "maps/prefabs/fy_death_pool/fy_death_pool_lighting_prefab.vmap"
+				"targetName" "string" ""
+				"fixupEntityNames" "bool" "0"
+				"useTargetNameAsPrefix" "bool" "0"
+				"loadIfNested" "bool" "1"
+				"prefabRuntimeEntity" "bool" "0"
+				"loadAtRuntime" "bool" "0"
+			},
+			"CMapPrefab"
+			{
+				"id" "elementid" "e5c5bf67-00e6-4e1c-9740-ffa88ec47441"
+				"nodeID" "int" "5"
+				"referenceID" "uint64" "0x25e237fe5e89fd9c"
+				"children" "element_array" 
+				[
+				]
+				"variableTargetKeys" "string_array" 
+				[
+				]
+				"variableNames" "string_array" 
+				[
+				]
+				"relayPlugData" "DmePlugList"
+				{
+					"id" "elementid" "dd31918c-6b05-4d29-8857-fae83a6cd44b"
+					"names" "string_array" 
+					[
+					]
+					"dataTypes" "int_array" 
+					[
+					]
+					"plugTypes" "int_array" 
+					[
+					]
+					"descriptions" "string_array" 
+					[
+					]
+				}
+
+				"connectionsData" "element_array" 
+				[
+				]
+				"target" "element" ""
+				"variableOverrideNames" "string_array" 
+				[
+				]
+				"variableOverrideValues" "string_array" 
+				[
+				]
+				"origin" "vector3" "0 0 0"
+				"angles" "qangle" "0 0 0"
+				"scales" "vector3" "1 1 1"
+				"transformLocked" "bool" "0"
+				"transformPin" "DmElement"
+				{
+					"id" "elementid" "819eb205-7569-4d5f-b1ea-14f4b40279b3"
+					"name" "string" "transformPin"
+					"referenceName" "string" ""
+					"targetReferenceID" "uint64" "0x0"
+					"offsetOrigin" "vector3" "0 0 0"
+					"offsetAngles" "qangle" "0 0 0"
+					"pinAngles" "bool" "1"
+					"twoWay" "bool" "0"
+				}
+
+				"force_hidden" "bool" "0"
+				"editorOnly" "bool" "0"
+				"customVisGroup" "string" ""
+				"randomSeed" "int" "1371925319"
+				"tintColor" "color" "255 255 255 255"
+				"visexclude" "bool" "0"
+				"targetMapPath" "string" "maps/prefabs/fy_death_pool/fy_death_pool_cubemaps_prefab.vmap"
+				"targetName" "string" ""
+				"fixupEntityNames" "bool" "0"
+				"useTargetNameAsPrefix" "bool" "0"
+				"loadIfNested" "bool" "1"
+				"prefabRuntimeEntity" "bool" "0"
+				"loadAtRuntime" "bool" "0"
+			},
+			"CMapPrefab"
+			{
+				"id" "elementid" "41d3ba97-6c8d-44fd-a409-975021802331"
+				"nodeID" "int" "6"
+				"referenceID" "uint64" "0xd02e0328b497f791"
+				"children" "element_array" 
+				[
+				]
+				"variableTargetKeys" "string_array" 
+				[
+				]
+				"variableNames" "string_array" 
+				[
+				]
+				"relayPlugData" "DmePlugList"
+				{
+					"id" "elementid" "5f450f9a-ba9f-4e71-9f76-6f317fda8a3a"
+					"names" "string_array" 
+					[
+					]
+					"dataTypes" "int_array" 
+					[
+					]
+					"plugTypes" "int_array" 
+					[
+					]
+					"descriptions" "string_array" 
+					[
+					]
+				}
+
+				"connectionsData" "element_array" 
+				[
+				]
+				"target" "element" ""
+				"variableOverrideNames" "string_array" 
+				[
+				]
+				"variableOverrideValues" "string_array" 
+				[
+				]
+				"origin" "vector3" "0 0 0"
+				"angles" "qangle" "0 0 0"
+				"scales" "vector3" "1 1 1"
+				"transformLocked" "bool" "0"
+				"transformPin" "DmElement"
+				{
+					"id" "elementid" "75eca677-0e66-4c7f-ab7f-3deef4f7e86c"
+					"name" "string" "transformPin"
+					"referenceName" "string" ""
+					"targetReferenceID" "uint64" "0x0"
+					"offsetOrigin" "vector3" "0 0 0"
+					"offsetAngles" "qangle" "0 0 0"
+					"pinAngles" "bool" "1"
+					"twoWay" "bool" "0"
+				}
+
+				"force_hidden" "bool" "0"
+				"editorOnly" "bool" "0"
+				"customVisGroup" "string" ""
+				"randomSeed" "int" "1852612667"
+				"tintColor" "color" "255 255 255 255"
+				"visexclude" "bool" "0"
+				"targetMapPath" "string" "maps/prefabs/fy_death_pool/fy_death_pool_audio_prefab.vmap"
+				"targetName" "string" ""
+				"fixupEntityNames" "bool" "0"
+				"useTargetNameAsPrefix" "bool" "0"
+				"loadIfNested" "bool" "1"
+				"prefabRuntimeEntity" "bool" "0"
+				"loadAtRuntime" "bool" "0"
+			},
+			"CMapPrefab"
+			{
+				"id" "elementid" "5953264b-2e77-47ec-a9f7-ca695f954fa3"
+				"nodeID" "int" "7"
+				"referenceID" "uint64" "0xcf36811617990890"
+				"children" "element_array" 
+				[
+				]
+				"variableTargetKeys" "string_array" 
+				[
+				]
+				"variableNames" "string_array" 
+				[
+				]
+				"relayPlugData" "DmePlugList"
+				{
+					"id" "elementid" "81c3536a-73d8-42c5-bd0e-dd3aaab1b7ac"
+					"names" "string_array" 
+					[
+					]
+					"dataTypes" "int_array" 
+					[
+					]
+					"plugTypes" "int_array" 
+					[
+					]
+					"descriptions" "string_array" 
+					[
+					]
+				}
+
+				"connectionsData" "element_array" 
+				[
+				]
+				"target" "element" ""
+				"variableOverrideNames" "string_array" 
+				[
+				]
+				"variableOverrideValues" "string_array" 
+				[
+				]
+				"origin" "vector3" "0 0 0"
+				"angles" "qangle" "0 0 0"
+				"scales" "vector3" "1 1 1"
+				"transformLocked" "bool" "0"
+				"transformPin" "DmElement"
+				{
+					"id" "elementid" "1418c33c-dd6e-489e-9460-d19f1d770b80"
+					"name" "string" "transformPin"
+					"referenceName" "string" ""
+					"targetReferenceID" "uint64" "0x0"
+					"offsetOrigin" "vector3" "0 0 0"
+					"offsetAngles" "qangle" "0 0 0"
+					"pinAngles" "bool" "1"
+					"twoWay" "bool" "0"
+				}
+
+				"force_hidden" "bool" "0"
+				"editorOnly" "bool" "0"
+				"customVisGroup" "string" ""
+				"randomSeed" "int" "1664063897"
+				"tintColor" "color" "255 255 255 255"
+				"visexclude" "bool" "0"
+				"targetMapPath" "string" "maps/prefabs/fy_death_pool/fy_death_pool_nav_prefab.vmap"
+				"targetName" "string" ""
+				"fixupEntityNames" "bool" "0"
+				"useTargetNameAsPrefix" "bool" "0"
+				"loadIfNested" "bool" "1"
+				"prefabRuntimeEntity" "bool" "0"
+				"loadAtRuntime" "bool" "0"
+			}
+		]
+		"variableTargetKeys" "string_array" 
+		[
+		]
+		"variableNames" "string_array" 
+		[
+		]
+		"relayPlugData" "DmePlugList"
+		{
+			"id" "elementid" "356b58eb-6038-478f-add4-6e5828cf464b"
+			"names" "string_array" 
+			[
+			]
+			"dataTypes" "int_array" 
+			[
+			]
+			"plugTypes" "int_array" 
+			[
+			]
+			"descriptions" "string_array" 
+			[
+			]
+		}
+
+		"connectionsData" "element_array" 
+		[
+		]
+		"entity_properties" "EditGameClassProps"
+		{
+			"id" "elementid" "bef88262-a4c0-4ccf-aa5d-537186d43897"
+			"classname" "string" "worldspawn"
+		}
+
+		"nextDecalID" "int" "0"
+		"fixupEntityNames" "bool" "1"
+		"mapUsageType" "string" "standard"
+		"origin" "vector3" "0 0 0"
+		"angles" "qangle" "0 0 0"
+		"scales" "vector3" "1 1 1"
+		"transformLocked" "bool" "0"
+		"transformPin" "DmElement"
+		{
+			"id" "elementid" "848bc89a-19e1-46f1-80fd-34e2d5576d56"
+			"name" "string" "transformPin"
+			"referenceName" "string" ""
+			"targetReferenceID" "uint64" "0x0"
+			"offsetOrigin" "vector3" "0 0 0"
+			"offsetAngles" "qangle" "0 0 0"
+			"pinAngles" "bool" "1"
+			"twoWay" "bool" "0"
+		}
+
+		"force_hidden" "bool" "0"
+		"editorOnly" "bool" "0"
+		"customVisGroup" "string" ""
+		"randomSeed" "int" "2003080526"
+	}
+
+	"visbility" "CVisibilityMgr"
+	{
+		"id" "elementid" "78d0f5a1-a454-4c40-8f4e-9fbe9ae8ddf5"
+		"nodeID" "int" "0"
+		"referenceID" "uint64" "0x0"
+		"children" "element_array" 
+		[
+		]
+		"variableTargetKeys" "string_array" 
+		[
+		]
+		"variableNames" "string_array" 
+		[
+		]
+		"nodes" "element_array" 
+		[
+		]
+		"hiddenFlags" "int_array" 
+		[
+		]
+		"origin" "vector3" "0 0 0"
+		"angles" "qangle" "0 0 0"
+		"scales" "vector3" "1 1 1"
+		"transformLocked" "bool" "0"
+		"transformPin" "DmElement"
+		{
+			"id" "elementid" "a1986cfe-641e-405a-8d17-57b38fc75926"
+			"name" "string" "transformPin"
+			"referenceName" "string" ""
+			"targetReferenceID" "uint64" "0x0"
+			"offsetOrigin" "vector3" "0 0 0"
+			"offsetAngles" "qangle" "0 0 0"
+			"pinAngles" "bool" "1"
+			"twoWay" "bool" "0"
+		}
+
+		"force_hidden" "bool" "0"
+		"editorOnly" "bool" "0"
+		"customVisGroup" "string" ""
+		"randomSeed" "int" "263288418"
+	}
+
+	"mapVariables" "CMapVariableSet"
+	{
+		"id" "elementid" "59c5632b-2f1d-4df7-9cea-a31ace1b96cd"
+		"variableNames" "string_array" 
+		[
+		]
+		"variableValues" "string_array" 
+		[
+		]
+		"variableTypeNames" "string_array" 
+		[
+		]
+		"variableTypeParameters" "string_array" 
+		[
+		]
+		"variableGroupNames" "string_array" 
+		[
+		]
+		"m_ChoiceGroups" "element_array" 
+		[
+		]
+		"variableAndChoiceOrder" "int_array" 
+		[
+		]
+	}
+
+	"rootSelectionSet" "CMapSelectionSet"
+	{
+		"id" "elementid" "9a0aecac-d43a-4490-b90f-1d1f4a9f97d2"
+		"children" "element_array" 
+		[
+		]
+		"selectionSetName" "string" ""
+		"selectionSetData" "element" ""
+	}
+
+	"m_ReferencedMeshSnapshots" "element_array" 
+	[
+	]
+	"m_bIsCordoning" "bool" "0"
+	"m_bCordonsVisible" "bool" "0"
+	"nodeInstanceData" "element_array" 
+	[
+	]
+}
+
