@@ -1,51 +1,51 @@
-# AGENTS.md — Death Pool pro CS2
+# AGENTS.md — Death Pool for CS2
 
-## Cíl a názvy
+## Goal and names
 
-Tento repozitář obsahuje port mapy Death Pool z [CS:GO Workshopu](https://steamcommunity.com/sharedfiles/filedetails/?id=631383537) do CS2. Název addonu je `death_pool_port`; jméno mapy pro Hammer i příkaz `map` je `fy_death_pool`.
+This repository contains a port of the Death Pool map from the [CS:GO Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=631383537) to CS2. The add-on is named `death_pool_port`; the map name is `fy_death_pool`.
 
-## Kde co je
+## Project layout
 
-- `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` — aktuální editovatelný Source 2 vstup. Ten se předává ResourceCompileru.
-- `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf` — dekompilovaný a upravený Source 1 VMF pro referenci. Není to Source 2 mapa a ResourceCompiler ho přímo nekompiluje.
-- `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/` — šest prefabů, na které odkazuje `.vmap`; při úpravě mapy je zachovej.
-- `content/csgo_addons/death_pool_port/materials/`, `models/`, `sounds/`, `soundevents/` a `lighting/postprocessing/` — zdrojové assety addonu.
-- `game/csgo_addons/death_pool_port/` — zkompilovaný runtime addon včetně `addoninfo.txt`, assetů a `maps/fy_death_pool.vpk`.
-- `dist/death_pool_port-runtime.zip` — přenosný runtime balíček pro jiné PC. ZIP má v kořeni složku `death_pool_port` a používá přenosné `/` oddělovače cest; rozbal ji do `<CS2>/game/csgo_addons/`. Obsahuje všech 85 runtime souborů včetně mapového VPK.
-- `.work/` — lokální pracovní data, původní BSP a diagnostika. Je ignorovaná Gitem a není potřeba pro běžný build.
+- `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` — current editable Source 2 input. ResourceCompiler builds this file.
+- `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf` — decompiled and modified Source 1 VMF kept for reference. It is not a Source 2 map and ResourceCompiler cannot compile it directly.
+- `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/` — the six prefabs referenced by the VMAP; keep them when editing the map.
+- `content/csgo_addons/death_pool_port/materials/`, `models/`, `sounds/`, `soundevents/`, and `lighting/postprocessing/` — source add-on assets.
+- `game/csgo_addons/death_pool_port/` — compiled runtime add-on, including `addoninfo.txt`, compiled assets, and `maps/fy_death_pool.vpk`.
+- `dist/death_pool_port-runtime.zip` — portable runtime package for another PC. The archive has a `death_pool_port` folder at its root and uses portable `/` path separators. Extract it into `<CS2>/game/csgo_addons/`. It contains all 85 runtime files, including the map VPK.
+- `.work/` — local working files, original BSP, and diagnostics. Git ignores this directory; it is not needed for a normal build.
 
-Upravuj zdrojové soubory pod `content/`. Soubory pod `game/` a ZIP v `dist/` jsou build výstup; po změně zdroje je znovu vytvoř.
+Edit source files under `content/`. Files under `game/` and the ZIP under `dist/` are build outputs; regenerate them after source changes.
 
-## Pravidla údržby dokumentace
+## Documentation maintenance
 
-Po každé změně projektu aktualizuj **tento `AGENTS.md` i `README.md`**, aby oba popisovaly aktuální realitu. Zahrň relevantní změny zdrojů, build výstupů, postupu spuštění a známých omezení; neuváděj plánované nebo neověřené věci jako hotové.
+After every project change, update **both this `AGENTS.md` and `README.md`** so they reflect the actual state. Include relevant changes to sources, build outputs, launch instructions, and known limitations. Do not describe planned or unverified work as complete.
 
-## Stav sestavení
+## Build status
 
-ResourceCompiler mapu úspěšně sestavil: **90 zkompilovaných souborů, 0 chyb, 0 přeskočených**, výstupní `fy_death_pool.vpk` má 9 177 875 bajtů. MD5 VPK (`1ba238a2eeb69055a58e6e0f94ac7e26`) odpovídá hodnotě z build logu. Poslední běh trval 66:34; velkou část času zabral výpočet VIS a pečení světel. Samotné spuštění mapy v herním klientu zatím ověřené není.
+ResourceCompiler successfully built the map: **90 compiled, 0 failed, 0 skipped**. The resulting `fy_death_pool.vpk` is 9,177,875 bytes. Its MD5 (`1ba238a2eeb69055a58e6e0f94ac7e26`) matches the build log. The last build took 66:34, with VIS computation and lighting bake taking most of that time. The map has not yet been tested in the game client.
 
-### Omezení z build logu
+### Build warnings and limitations
 
-- Výsledný `.nav` má 0 oblastí, protože kompilátor nenašel walkable seeds. Hráči se mohou spawnovat, ale boti nemají navigační síť.
-- Mapa nemá `toolslightmapres` volume. Světla se upekla, ale kompilátor upozornil na suboptimální rozlišení lightmap.
-- Fyzikální hull se nepodařilo vytvořit pro dvě převedené entity: `unnamed_3_1306` a `unnamed_3_1308`.
-- VRAD při sestavení přes softwarový Vulkan renderer vypsal nefatální assert zprávy, ale ResourceCompiler doběhl s návratovým kódem 0 a VPK zapsal i zkontroloval.
+- The generated `.nav` has 0 areas because the compiler found no walkable seeds. Players can spawn, but bots have no navigation mesh.
+- The map has no `toolslightmapres` volume. Lighting was baked, but the compiler warned that lightmap resolution may be suboptimal.
+- Physics hull creation failed for two converted entities: `unnamed_3_1306` and `unnamed_3_1308`.
+- VRAD printed non-fatal assert messages while using the software Vulkan renderer. ResourceCompiler still exited with code 0 and wrote and checked the VPK.
 
-## Portovací změny
+## Porting changes
 
-Původní BSP se dekompiloval na 981 brushů a 505 entit. VMF obsahuje mimo jiné úpravy 114 světel, 8 doplněných spawnů pro 20 hráčů na tým a opravu čtyř tenkých `trigger_push` padů. Source1Import odstranil `func_areaportal`, `shadow_control` a `water_lod_control`.
+The original BSP was decompiled into 981 brushes and 505 entities. The VMF includes, among other changes, 114 configured lights, 8 added spawns for 20 players per team, and fixes for four thin `trigger_push` pads. Source1Import removed `func_areaportal`, `shadow_control`, and `water_lod_control`.
 
-## Build prostředí a historie problému
+## Build environment and failure history
 
-Build se prováděl na Windows VM se Steam instalací v:
+The build ran in a Windows VM with Steam installed at:
 
 ```text
 C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive
 ```
 
-Na této VM se `source1import.exe` i ResourceCompiler při použití Microsoft Basic Render Driver/WARP hroutily. Port se podařilo zkompilovat přes Mesa3D llvmpipe (Vulkan). Mesa bylo nainstalováno přes Scoop; běh kompilátorů používal process-local `PATH`, `VK_ICD_FILENAMES`, `VK_DRIVER_FILES` a `-vulkan`. Nepotřebné globální proměnné nenastavuj. Na jiném PC nejdřív zkus normální GPU renderer; softwarový llvmpipe je pomalý.
+On this VM, `source1import.exe` and ResourceCompiler crashed when using Microsoft Basic Render Driver/WARP. The port compiled successfully through Mesa3D llvmpipe (Vulkan). Mesa was installed with Scoop; the compilers used process-local `PATH`, `VK_ICD_FILENAMES`, `VK_DRIVER_FILES`, and `-vulkan`. Do not set unnecessary global environment variables. Try a normal GPU renderer first on other PCs; software llvmpipe is slow.
 
-Mapu sestavuj z `content/.../maps/fy_death_pool.vmap`, s addon game rootem `game/csgo`. Poslední build použil tyto hlavní volby:
+Build `content/.../maps/fy_death_pool.vmap` with the add-on game root at `game/csgo`. The last build used these main options:
 
 ```text
 -vulkan -threads 3 -fshallow -maxtextureres 256 -dxlevel 110 -unbufferedio
@@ -54,16 +54,16 @@ Mapu sestavuj z `content/.../maps/fy_death_pool.vmap`, s addon game rootem `game
 -retail -breakpad -nop4
 ```
 
-Přidej `-i <SteamRoot>/content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` a `-game <SteamRoot>/game/csgo`. Pro další buildy nepoužívej starý `.work` log jako zdroj pravdy; sleduj návratový kód a aktuální výstup VPK. Do repozitáře nekopíruj dočasná VRAD data (`_vrad3`).
+Set `-i <SteamRoot>/content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` and `-game <SteamRoot>/game/csgo`. Do not use an old `.work` log as the source of truth for future builds; check the current exit code and VPK output. Do not copy temporary VRAD data (`_vrad3`) into the repository.
 
-## Test na jiném PC
+## Test on another PC
 
-Na cílovém PC rozbal `dist/death_pool_port-runtime.zip` do složky CS2 `game/csgo_addons/`. Pak spusť CS2 a v konzoli načti místní addon map příkazem:
+Extract `dist/death_pool_port-runtime.zip` into the CS2 `game/csgo_addons/` directory. Start CS2 and run this in the console:
 
 ```text
 map_workshop death_pool_port fy_death_pool
 ```
 
-Syntaxe je `map_workshop <addon> <map>`. Workshop Tools nejsou pro spuštění už zkompilovaného runtime addonu nutné. Pro ukládání diagnostiky přidej do Launch Options `-condebug`; log pak leží v `<CS2>/game/csgo/console.log`.
+The command format is `map_workshop <addon> <map>`. Workshop Tools are not required to run the compiled add-on. Add `-condebug` to Steam Launch Options to save diagnostics; the log is at `<CS2>/game/csgo/console.log`.
 
-Při testu na Linuxu uživatelův log ukázal argument `-addon death_pool_port`, ale host loop hlásil `addons []` a následný holý `map fy_death_pool` skončil `invalid map name`. Doporučený příkaz pro místní addon je `map_workshop death_pool_port fy_death_pool`; neopakuj samotné `map fy_death_pool` jako jediný způsob připojení addonu. Původní PowerShell ZIP navíc ukládal Windows zpětná lomítka jako oddělovače položek, což se na Linuxu nemusí rozbalit jako adresáře. Archiv byl znovu vytvořen se standardními `/`; ověř cestu `.../game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk`.
+A Linux test log showed the `-addon death_pool_port` argument, but the host loop reported `addons []`; a subsequent bare `map fy_death_pool` returned `invalid map name`. Use `map_workshop death_pool_port fy_death_pool` to load the local add-on map instead of relying on the bare `map` command. The original PowerShell ZIP also stored Windows backslashes as entry separators, which may not extract into directories on Linux. The archive has been rebuilt with standard `/` separators. Verify that the extracted file is exactly at `.../game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk`.

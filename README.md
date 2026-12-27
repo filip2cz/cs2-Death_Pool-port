@@ -1,44 +1,44 @@
-# Death Pool — port do CS2
+# Death Pool — CS2 port
 
-Zdrojová mapa: [Death Pool na Steam Workshopu](https://steamcommunity.com/sharedfiles/filedetails/?id=631383537). Cílový addon má název `death_pool_port`.
+Source map: [Death Pool on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=631383537). The target add-on is named `death_pool_port`.
 
-## Stav portu
+## Port status
 
-Mapa je převedená a zkompilovaná pro CS2.
+The map has been converted and compiled for CS2.
 
-- [Zdrojový VMF](content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf) je dekompilovaná Source 1 mapa s portovacími úpravami.
-- [Zdrojový VMAP](content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap) je aktuální mapa pro Source 2 Hammer. Její prefabové závislosti jsou v `maps/prefabs/fy_death_pool/`.
-- [Runtime VPK](game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk) obsahuje zkompilovanou mapu a její mapové zdroje.
-- [Zkompilované assety addonu](game/csgo_addons/death_pool_port/) obsahují materiály, modely, zvuky a postprocess.
+- [Source VMF](content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf) is the decompiled Source 1 map with porting changes.
+- [Source VMAP](content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap) is the current editable Source 2 Hammer map. Its prefab dependencies are in `maps/prefabs/fy_death_pool/`.
+- [Runtime VPK](game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk) contains the compiled map and its map resources.
+- [Compiled add-on assets](game/csgo_addons/death_pool_port/) include materials, models, sounds, and post-processing.
 
-ResourceCompiler dokončil 90 souborů bez chyb a vytvořil VPK o velikosti 9,18 MB. Kompilace trvala 66 minut; na této VM běžel Vulkan přes softwarový renderer Mesa llvmpipe.
+ResourceCompiler completed 90 files with no errors and created a 9.18 MB VPK. Compilation took 66 minutes; Vulkan ran through the Mesa llvmpipe software renderer on the build VM.
 
-## Úpravy mapy
+## Map changes
 
-Původní BSP se dekompiloval na 981 brushů a 505 entit. Portovací úpravy zahrnují nastavení 114 světel, 8 doplněných spawnů pro 20 hráčů v každém týmu a opravu 4 tenkých `trigger_push` padů.
+The original BSP was decompiled into 981 brushes and 505 entities. Porting changes include configuring 114 lights, adding 8 spawns for 20 players per team, and fixing 4 thin `trigger_push` pads.
 
-## Známá omezení výstupu
+## Known output limitations
 
-- Kompilátor nevytvořil navigační oblasti: hlásil, že nenašel walkable seeds, a výsledný `.nav` má 0 oblastí. Hráči se mohou spawnovat, ale boti nemají navigační síť.
-- Mapa nemá `toolslightmapres` volume. Světla jsou upečená, ale kompilátor upozornil na suboptimální rozlišení lightmap.
-- Fyzikální hull se nepodařilo vytvořit pro dvě převedené entity (`unnamed_3_1306` a `unnamed_3_1308`). Zbytek kompilace doběhl úspěšně.
+- The compiler created no navigation areas: it found no walkable seeds, so the resulting `.nav` has 0 areas. Players can spawn, but bots have no navigation mesh.
+- The map has no `toolslightmapres` volume. Lighting was baked, but the compiler warned that lightmap resolution may be suboptimal.
+- Physics hull creation failed for two converted entities (`unnamed_3_1306` and `unnamed_3_1308`). The rest of the compile completed successfully.
 
-## Přidání do CS2 a spuštění
+## Install and run in CS2
 
-Hotový runtime addon je připravený v [ZIP balíčku](dist/death_pool_port-runtime.zip). ZIP používá přenosné `/` oddělovače cest, takže ho lze rozbalit ve Windows i Linuxu. Na cílovém PC:
+The finished runtime add-on is in the [ZIP package](dist/death_pool_port-runtime.zip). It uses portable `/` path separators and can be extracted on Windows or Linux.
 
-1. Najdi instalační složku CS2 ve své Steam knihovně. Na Linuxu bývá `~/.local/share/Steam/steamapps/common/Counter-Strike Global Offensive`; na Windows `Steam\steamapps\common\Counter-Strike Global Offensive`. Steam knihovnu můžeš mít i jinde.
-2. Rozbal ZIP do podsložky `game/csgo_addons` uvnitř této složky. Výsledná cesta k mapě musí být například `.../Counter-Strike Global Offensive/game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk`.
-3. Spusť CS2 běžným způsobem, otevři vývojářskou konzoli a zadej:
+1. Find the CS2 install directory in your Steam library. A common Linux path is `~/.local/share/Steam/steamapps/common/Counter-Strike Global Offensive`; on Windows, it is usually `Steam\steamapps\common\Counter-Strike Global Offensive`. Your Steam library may be elsewhere.
+2. Extract the ZIP into the `game/csgo_addons` directory inside that install directory. The map file should end up at a path like `.../Counter-Strike Global Offensive/game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk`.
+3. Start CS2 normally, open the developer console, and enter:
 
    ```text
    map_workshop death_pool_port fy_death_pool
    ```
 
-Příkaz má tvar `map_workshop <addon> <map>`. Konzoli případně zapni v **Nastavení → Klávesnice/myš → Toggle Console**. Pro spuštění hotové mapy nejsou Workshop Tools potřeba. Pokud chceš uložit výpis konzole, přidej do Steam launch options `-condebug`; log se vytvoří v `<CS2>/game/csgo/console.log`.
+The command format is `map_workshop <addon> <map>`. Enable the console in **Settings → Keyboard/Mouse → Toggle Console** if needed. Workshop Tools are not required to run the compiled add-on. To save console output, add `-condebug` to the Steam launch options; the log is written to `<CS2>/game/csgo/console.log`.
 
-Jestli konzole vypíše `invalid map name`, ověř, že VPK leží přesně v `game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk` a že jsi zadal celý příkaz `map_workshop death_pool_port fy_death_pool`.
+If the console reports `invalid map name`, verify that the VPK is at `game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk` and that you entered the full `map_workshop death_pool_port fy_death_pool` command.
 
-## Otevření zdroje ve Workshop Tools
+## Open the source in Workshop Tools
 
-Pro úpravy mapy otevři v CS2 Workshop Tools addon `death_pool_port` a v Hammeru načti `maps/fy_death_pool.vmap`. Po změnách zkompiluj VMAP znovu; runtime ZIP v `dist/` se po buildu musí také aktualizovat.
+To edit the map, open the `death_pool_port` add-on in CS2 Workshop Tools and load `maps/fy_death_pool.vmap` in Hammer. Recompile the VMAP after making changes, then update the runtime ZIP in `dist/`.
