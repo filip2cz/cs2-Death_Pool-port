@@ -55326,9 +55326,9 @@ entity
 {
 	"id" "97934"
 	"StartDisabled" "0"
-	"speed" "2000"
+	"speed" "480"
 	"spawnflags" "64"
-	"pushdir" "-80 270 0"
+	"pushdir" "0 270 0"
 	"origin" "0 444 518"
 	"alternateticksfix" "0"
 	"classname" "trigger_push"
@@ -55338,7 +55338,7 @@ entity
 		side
 		{
 			"id" "5947"
-			"plane" "(-272 -104 942) (-272 -104 934) (-272 -64 934)"
+			"plane" "(-272 -114 942) (-272 -114 934) (-272 -74 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55348,7 +55348,7 @@ entity
 		side
 		{
 			"id" "5948"
-			"plane" "(-240 -64 942) (-240 -64 934) (-240 -104 934)"
+			"plane" "(-240 -74 942) (-240 -74 934) (-240 -114 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55358,7 +55358,7 @@ entity
 		side
 		{
 			"id" "5949"
-			"plane" "(-240 -104 942) (-240 -104 934) (-272 -104 934)"
+			"plane" "(-240 -114 942) (-240 -114 934) (-272 -114 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55368,7 +55368,7 @@ entity
 		side
 		{
 			"id" "5950"
-			"plane" "(-272 -64 942) (-272 -64 934) (-240 -64 934)"
+			"plane" "(-272 -74 942) (-272 -74 934) (-240 -74 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55378,7 +55378,7 @@ entity
 		side
 		{
 			"id" "5951"
-			"plane" "(-272 -64 934) (-272 -104 934) (-240 -104 934)"
+			"plane" "(-272 -74 934) (-272 -114 934) (-240 -114 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55388,7 +55388,7 @@ entity
 		side
 		{
 			"id" "5952"
-			"plane" "(-272 -104 942) (-272 -64 942) (-240 -64 942)"
+			"plane" "(-272 -114 942) (-272 -74 942) (-240 -74 942)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55402,7 +55402,7 @@ entity
 		side
 		{
 			"id" "5954"
-			"plane" "(240 -104 942) (240 -104 934) (240 -64 934)"
+			"plane" "(240 -114 942) (240 -114 934) (240 -74 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55412,7 +55412,7 @@ entity
 		side
 		{
 			"id" "5955"
-			"plane" "(272 -64 942) (272 -64 934) (272 -104 934)"
+			"plane" "(272 -74 942) (272 -74 934) (272 -114 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55422,7 +55422,7 @@ entity
 		side
 		{
 			"id" "5956"
-			"plane" "(272 -104 942) (272 -104 934) (240 -104 934)"
+			"plane" "(272 -114 942) (272 -114 934) (240 -114 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55432,7 +55432,7 @@ entity
 		side
 		{
 			"id" "5957"
-			"plane" "(240 -64 942) (240 -64 934) (272 -64 934)"
+			"plane" "(240 -74 942) (240 -74 934) (272 -74 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55442,7 +55442,7 @@ entity
 		side
 		{
 			"id" "5958"
-			"plane" "(240 -64 934) (240 -104 934) (272 -104 934)"
+			"plane" "(240 -74 934) (240 -114 934) (272 -114 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55452,7 +55452,7 @@ entity
 		side
 		{
 			"id" "5959"
-			"plane" "(240 -104 942) (240 -64 942) (272 -64 942)"
+			"plane" "(240 -114 942) (240 -74 942) (272 -74 942)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55466,7 +55466,7 @@ entity
 		side
 		{
 			"id" "5961"
-			"plane" "(-272 944 598) (-272 944 590) (-272 984 590)"
+			"plane" "(-272 934 598) (-272 934 590) (-272 974 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 32] 0.25"
@@ -55476,7 +55476,7 @@ entity
 		side
 		{
 			"id" "5962"
-			"plane" "(-240 984 598) (-240 984 590) (-240 944 590)"
+			"plane" "(-240 974 598) (-240 974 590) (-240 934 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 32] 0.25"
@@ -55486,7 +55486,7 @@ entity
 		side
 		{
 			"id" "5963"
-			"plane" "(-240 944 598) (-240 944 590) (-272 944 590)"
+			"plane" "(-240 934 598) (-240 934 590) (-272 934 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55496,7 +55496,7 @@ entity
 		side
 		{
 			"id" "5964"
-			"plane" "(-272 984 598) (-272 984 590) (-240 984 590)"
+			"plane" "(-272 974 598) (-272 974 590) (-240 974 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55506,7 +55506,7 @@ entity
 		side
 		{
 			"id" "5965"
-			"plane" "(-272 984 590) (-272 944 590) (-240 944 590)"
+			"plane" "(-272 974 590) (-272 934 590) (-240 934 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55516,7 +55516,7 @@ entity
 		side
 		{
 			"id" "5966"
-			"plane" "(-272 944 598) (-272 984 598) (-240 984 598)"
+			"plane" "(-272 934 598) (-272 974 598) (-240 974 598)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55530,7 +55530,7 @@ entity
 		side
 		{
 			"id" "5968"
-			"plane" "(240 944 598) (240 944 590) (240 984 590)"
+			"plane" "(240 934 598) (240 934 590) (240 974 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 32] 0.25"
@@ -55540,7 +55540,7 @@ entity
 		side
 		{
 			"id" "5969"
-			"plane" "(272 984 598) (272 984 590) (272 944 590)"
+			"plane" "(272 974 598) (272 974 590) (272 934 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 32] 0.25"
@@ -55550,7 +55550,7 @@ entity
 		side
 		{
 			"id" "5970"
-			"plane" "(272 944 598) (272 944 590) (240 944 590)"
+			"plane" "(272 934 598) (272 934 590) (240 934 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55560,7 +55560,7 @@ entity
 		side
 		{
 			"id" "5971"
-			"plane" "(240 984 598) (240 984 590) (272 984 590)"
+			"plane" "(240 974 598) (240 974 590) (272 974 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55570,7 +55570,7 @@ entity
 		side
 		{
 			"id" "5972"
-			"plane" "(240 984 590) (240 944 590) (272 944 590)"
+			"plane" "(240 974 590) (240 934 590) (272 934 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55580,7 +55580,7 @@ entity
 		side
 		{
 			"id" "5973"
-			"plane" "(240 944 598) (240 984 598) (272 984 598)"
+			"plane" "(240 934 598) (240 974 598) (272 974 598)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55594,7 +55594,7 @@ entity
 		side
 		{
 			"id" "5975"
-			"plane" "(-16 992 238) (-16 952 238) (16 952 238)"
+			"plane" "(-16 982 238) (-16 942 238) (16 942 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55604,7 +55604,7 @@ entity
 		side
 		{
 			"id" "5976"
-			"plane" "(-16 952 246) (-16 992 246) (16 992 246)"
+			"plane" "(-16 942 246) (-16 982 246) (16 982 246)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55614,7 +55614,7 @@ entity
 		side
 		{
 			"id" "5977"
-			"plane" "(-16 952 246) (-16 952 238) (-16 992 238)"
+			"plane" "(-16 942 246) (-16 942 238) (-16 982 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55624,7 +55624,7 @@ entity
 		side
 		{
 			"id" "5978"
-			"plane" "(16 992 246) (16 992 238) (16 952 238)"
+			"plane" "(16 982 246) (16 982 238) (16 942 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55634,7 +55634,7 @@ entity
 		side
 		{
 			"id" "5979"
-			"plane" "(16 952 246) (16 952 238) (-16 952 238)"
+			"plane" "(16 942 246) (16 942 238) (-16 942 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55644,7 +55644,7 @@ entity
 		side
 		{
 			"id" "5980"
-			"plane" "(-16 992 246) (-16 992 238) (16 992 238)"
+			"plane" "(-16 982 246) (-16 982 238) (16 982 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55658,7 +55658,7 @@ entity
 		side
 		{
 			"id" "5982"
-			"plane" "(304 920 102) (304 920 94) (304 960 94)"
+			"plane" "(304 910 102) (304 910 94) (304 950 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55668,7 +55668,7 @@ entity
 		side
 		{
 			"id" "5983"
-			"plane" "(336 960 102) (336 960 94) (336 920 94)"
+			"plane" "(336 950 102) (336 950 94) (336 910 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55678,7 +55678,7 @@ entity
 		side
 		{
 			"id" "5984"
-			"plane" "(336 920 102) (336 920 94) (304 920 94)"
+			"plane" "(336 910 102) (336 910 94) (304 910 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55688,7 +55688,7 @@ entity
 		side
 		{
 			"id" "5985"
-			"plane" "(304 960 102) (304 960 94) (336 960 94)"
+			"plane" "(304 950 102) (304 950 94) (336 950 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55698,7 +55698,7 @@ entity
 		side
 		{
 			"id" "5986"
-			"plane" "(304 960 94) (304 920 94) (336 920 94)"
+			"plane" "(304 950 94) (304 910 94) (336 910 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55708,7 +55708,7 @@ entity
 		side
 		{
 			"id" "5987"
-			"plane" "(304 920 102) (304 960 102) (336 960 102)"
+			"plane" "(304 910 102) (304 950 102) (336 950 102)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55722,7 +55722,7 @@ entity
 		side
 		{
 			"id" "5989"
-			"plane" "(-336 920 102) (-336 920 94) (-336 960 94)"
+			"plane" "(-336 910 102) (-336 910 94) (-336 950 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55732,7 +55732,7 @@ entity
 		side
 		{
 			"id" "5990"
-			"plane" "(-304 960 102) (-304 960 94) (-304 920 94)"
+			"plane" "(-304 950 102) (-304 950 94) (-304 910 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -55742,7 +55742,7 @@ entity
 		side
 		{
 			"id" "5991"
-			"plane" "(-304 920 102) (-304 920 94) (-336 920 94)"
+			"plane" "(-304 910 102) (-304 910 94) (-336 910 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55752,7 +55752,7 @@ entity
 		side
 		{
 			"id" "5992"
-			"plane" "(-336 960 102) (-336 960 94) (-304 960 94)"
+			"plane" "(-336 950 102) (-336 950 94) (-304 950 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55762,7 +55762,7 @@ entity
 		side
 		{
 			"id" "5993"
-			"plane" "(-336 960 94) (-336 920 94) (-304 920 94)"
+			"plane" "(-336 950 94) (-336 910 94) (-304 910 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55772,7 +55772,7 @@ entity
 		side
 		{
 			"id" "5994"
-			"plane" "(-336 920 102) (-336 960 102) (-304 960 102)"
+			"plane" "(-336 910 102) (-336 950 102) (-304 950 102)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55786,9 +55786,9 @@ entity
 {
 	"id" "97980"
 	"StartDisabled" "0"
-	"speed" "2000"
+	"speed" "480"
 	"spawnflags" "64"
-	"pushdir" "-80 90 0"
+	"pushdir" "0 90 0"
 	"origin" "0 60 518"
 	"alternateticksfix" "0"
 	"classname" "trigger_push"
@@ -55798,7 +55798,7 @@ entity
 		side
 		{
 			"id" "5996"
-			"plane" "(336 -448 102) (336 -448 94) (304 -448 94)"
+			"plane" "(336 -438 102) (336 -438 94) (304 -438 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55808,7 +55808,7 @@ entity
 		side
 		{
 			"id" "5997"
-			"plane" "(304 -408 102) (304 -408 94) (336 -408 94)"
+			"plane" "(304 -398 102) (304 -398 94) (336 -398 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55818,7 +55818,7 @@ entity
 		side
 		{
 			"id" "5998"
-			"plane" "(304 -408 94) (304 -448 94) (336 -448 94)"
+			"plane" "(304 -398 94) (304 -438 94) (336 -438 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55828,7 +55828,7 @@ entity
 		side
 		{
 			"id" "5999"
-			"plane" "(304 -448 102) (304 -408 102) (336 -408 102)"
+			"plane" "(304 -438 102) (304 -398 102) (336 -398 102)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55838,7 +55838,7 @@ entity
 		side
 		{
 			"id" "6000"
-			"plane" "(304 -448 102) (304 -448 94) (304 -408 94)"
+			"plane" "(304 -438 102) (304 -438 94) (304 -398 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -55848,7 +55848,7 @@ entity
 		side
 		{
 			"id" "6001"
-			"plane" "(336 -408 102) (336 -408 94) (336 -448 94)"
+			"plane" "(336 -398 102) (336 -398 94) (336 -438 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -55862,7 +55862,7 @@ entity
 		side
 		{
 			"id" "6003"
-			"plane" "(-16 -480 246) (-16 -480 238) (-16 -440 238)"
+			"plane" "(-16 -470 246) (-16 -470 238) (-16 -430 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -55872,7 +55872,7 @@ entity
 		side
 		{
 			"id" "6004"
-			"plane" "(16 -440 246) (16 -440 238) (16 -480 238)"
+			"plane" "(16 -430 246) (16 -430 238) (16 -470 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -55882,7 +55882,7 @@ entity
 		side
 		{
 			"id" "6005"
-			"plane" "(16 -480 246) (16 -480 238) (-16 -480 238)"
+			"plane" "(16 -470 246) (16 -470 238) (-16 -470 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55892,7 +55892,7 @@ entity
 		side
 		{
 			"id" "6006"
-			"plane" "(-16 -440 246) (-16 -440 238) (16 -440 238)"
+			"plane" "(-16 -430 246) (-16 -430 238) (16 -430 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55902,7 +55902,7 @@ entity
 		side
 		{
 			"id" "6007"
-			"plane" "(-16 -440 238) (-16 -480 238) (16 -480 238)"
+			"plane" "(-16 -430 238) (-16 -470 238) (16 -470 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55912,7 +55912,7 @@ entity
 		side
 		{
 			"id" "6008"
-			"plane" "(-16 -480 246) (-16 -440 246) (16 -440 246)"
+			"plane" "(-16 -470 246) (-16 -430 246) (16 -430 246)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55926,7 +55926,7 @@ entity
 		side
 		{
 			"id" "6010"
-			"plane" "(-336 -448 102) (-336 -448 94) (-336 -408 94)"
+			"plane" "(-336 -438 102) (-336 -438 94) (-336 -398 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -55936,7 +55936,7 @@ entity
 		side
 		{
 			"id" "6011"
-			"plane" "(-304 -408 102) (-304 -408 94) (-304 -448 94)"
+			"plane" "(-304 -398 102) (-304 -398 94) (-304 -438 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -55946,7 +55946,7 @@ entity
 		side
 		{
 			"id" "6012"
-			"plane" "(-304 -448 102) (-304 -448 94) (-336 -448 94)"
+			"plane" "(-304 -438 102) (-304 -438 94) (-336 -438 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55956,7 +55956,7 @@ entity
 		side
 		{
 			"id" "6013"
-			"plane" "(-336 -408 102) (-336 -408 94) (-304 -408 94)"
+			"plane" "(-336 -398 102) (-336 -398 94) (-304 -398 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55966,7 +55966,7 @@ entity
 		side
 		{
 			"id" "6014"
-			"plane" "(-336 -408 94) (-336 -448 94) (-304 -448 94)"
+			"plane" "(-336 -398 94) (-336 -438 94) (-304 -438 94)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55976,7 +55976,7 @@ entity
 		side
 		{
 			"id" "6015"
-			"plane" "(-336 -448 102) (-336 -408 102) (-304 -408 102)"
+			"plane" "(-336 -438 102) (-336 -398 102) (-304 -398 102)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -55990,7 +55990,7 @@ entity
 		side
 		{
 			"id" "6017"
-			"plane" "(240 -480 598) (240 -480 590) (240 -440 590)"
+			"plane" "(240 -470 598) (240 -470 590) (240 -430 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -56000,7 +56000,7 @@ entity
 		side
 		{
 			"id" "6018"
-			"plane" "(272 -440 598) (272 -440 590) (272 -480 590)"
+			"plane" "(272 -430 598) (272 -430 590) (272 -470 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -56010,7 +56010,7 @@ entity
 		side
 		{
 			"id" "6019"
-			"plane" "(272 -480 598) (272 -480 590) (240 -480 590)"
+			"plane" "(272 -470 598) (272 -470 590) (240 -470 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56020,7 +56020,7 @@ entity
 		side
 		{
 			"id" "6020"
-			"plane" "(240 -440 598) (240 -440 590) (272 -440 590)"
+			"plane" "(240 -430 598) (240 -430 590) (272 -430 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56030,7 +56030,7 @@ entity
 		side
 		{
 			"id" "6021"
-			"plane" "(240 -440 590) (240 -480 590) (272 -480 590)"
+			"plane" "(240 -430 590) (240 -470 590) (272 -470 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56040,7 +56040,7 @@ entity
 		side
 		{
 			"id" "6022"
-			"plane" "(240 -480 598) (240 -440 598) (272 -440 598)"
+			"plane" "(240 -470 598) (240 -430 598) (272 -430 598)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56054,7 +56054,7 @@ entity
 		side
 		{
 			"id" "6024"
-			"plane" "(-272 -480 598) (-272 -480 590) (-272 -440 590)"
+			"plane" "(-272 -470 598) (-272 -470 590) (-272 -430 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -56064,7 +56064,7 @@ entity
 		side
 		{
 			"id" "6025"
-			"plane" "(-240 -440 598) (-240 -440 590) (-240 -480 590)"
+			"plane" "(-240 -430 598) (-240 -430 590) (-240 -470 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 -32] 0.25"
@@ -56074,7 +56074,7 @@ entity
 		side
 		{
 			"id" "6026"
-			"plane" "(-240 -480 598) (-240 -480 590) (-272 -480 590)"
+			"plane" "(-240 -470 598) (-240 -470 590) (-272 -470 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56084,7 +56084,7 @@ entity
 		side
 		{
 			"id" "6027"
-			"plane" "(-272 -440 598) (-272 -440 590) (-240 -440 590)"
+			"plane" "(-272 -430 598) (-272 -430 590) (-240 -430 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56094,7 +56094,7 @@ entity
 		side
 		{
 			"id" "6028"
-			"plane" "(-272 -440 590) (-272 -480 590) (-240 -480 590)"
+			"plane" "(-272 -430 590) (-272 -470 590) (-240 -470 590)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56104,7 +56104,7 @@ entity
 		side
 		{
 			"id" "6029"
-			"plane" "(-272 -480 598) (-272 -440 598) (-240 -440 598)"
+			"plane" "(-272 -470 598) (-272 -430 598) (-240 -430 598)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56118,7 +56118,7 @@ entity
 		side
 		{
 			"id" "6031"
-			"plane" "(-272 608 934) (-272 568 934) (-240 568 934)"
+			"plane" "(-272 618 934) (-272 578 934) (-240 578 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56128,7 +56128,7 @@ entity
 		side
 		{
 			"id" "6032"
-			"plane" "(-272 568 942) (-272 608 942) (-240 608 942)"
+			"plane" "(-272 578 942) (-272 618 942) (-240 618 942)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56138,7 +56138,7 @@ entity
 		side
 		{
 			"id" "6033"
-			"plane" "(-272 568 942) (-272 568 934) (-272 608 934)"
+			"plane" "(-272 578 942) (-272 578 934) (-272 618 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -56148,7 +56148,7 @@ entity
 		side
 		{
 			"id" "6034"
-			"plane" "(-240 608 942) (-240 608 934) (-240 568 934)"
+			"plane" "(-240 618 942) (-240 618 934) (-240 578 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -56158,7 +56158,7 @@ entity
 		side
 		{
 			"id" "6035"
-			"plane" "(-240 568 942) (-240 568 934) (-272 568 934)"
+			"plane" "(-240 578 942) (-240 578 934) (-272 578 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56168,7 +56168,7 @@ entity
 		side
 		{
 			"id" "6036"
-			"plane" "(-272 608 942) (-272 608 934) (-240 608 934)"
+			"plane" "(-272 618 942) (-272 618 934) (-240 618 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56182,7 +56182,7 @@ entity
 		side
 		{
 			"id" "6038"
-			"plane" "(240 568 942) (240 568 934) (240 608 934)"
+			"plane" "(240 578 942) (240 578 934) (240 618 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -56192,7 +56192,7 @@ entity
 		side
 		{
 			"id" "6039"
-			"plane" "(272 608 942) (272 608 934) (272 568 934)"
+			"plane" "(272 618 942) (272 618 934) (272 578 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -56202,7 +56202,7 @@ entity
 		side
 		{
 			"id" "6040"
-			"plane" "(272 568 942) (272 568 934) (240 568 934)"
+			"plane" "(272 578 942) (272 578 934) (240 578 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56212,7 +56212,7 @@ entity
 		side
 		{
 			"id" "6041"
-			"plane" "(240 608 942) (240 608 934) (272 608 934)"
+			"plane" "(240 618 942) (240 618 934) (272 618 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56222,7 +56222,7 @@ entity
 		side
 		{
 			"id" "6042"
-			"plane" "(240 608 934) (240 568 934) (272 568 934)"
+			"plane" "(240 618 934) (240 578 934) (272 578 934)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56232,7 +56232,7 @@ entity
 		side
 		{
 			"id" "6043"
-			"plane" "(240 568 942) (240 608 942) (272 608 942)"
+			"plane" "(240 578 942) (240 618 942) (272 618 942)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56246,10 +56246,10 @@ entity
 {
 	"id" "98021"
 	"StartDisabled" "0"
-	"speed" "2000"
+	"speed" "480"
 	"spawnflags" "64"
-	"pushdir" "-80 0 0"
-	"origin" "-372 256 242"
+	"pushdir" "0 0 0"
+	"origin" "-362 256 242"
 	"alternateticksfix" "0"
 	"classname" "trigger_push"
 	solid
@@ -56258,7 +56258,7 @@ entity
 		side
 		{
 			"id" "6045"
-			"plane" "(-392 240 246) (-392 240 238) (-392 272 238)"
+			"plane" "(-382 240 246) (-382 240 238) (-382 272 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 -1 0 0] 0.25"
@@ -56268,7 +56268,7 @@ entity
 		side
 		{
 			"id" "6046"
-			"plane" "(-352 272 246) (-352 272 238) (-352 240 238)"
+			"plane" "(-342 272 246) (-342 272 238) (-342 240 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 -1 0 0] 0.25"
@@ -56278,7 +56278,7 @@ entity
 		side
 		{
 			"id" "6047"
-			"plane" "(-352 240 246) (-352 240 238) (-392 240 238)"
+			"plane" "(-342 240 246) (-342 240 238) (-382 240 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56288,7 +56288,7 @@ entity
 		side
 		{
 			"id" "6048"
-			"plane" "(-392 272 246) (-392 272 238) (-352 272 238)"
+			"plane" "(-382 272 246) (-382 272 238) (-342 272 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[1 0 0 0] 0.25"
@@ -56298,7 +56298,7 @@ entity
 		side
 		{
 			"id" "6049"
-			"plane" "(-392 272 238) (-392 240 238) (-352 240 238)"
+			"plane" "(-382 272 238) (-382 240 238) (-342 240 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 -1 0 0] 0.25"
@@ -56308,7 +56308,7 @@ entity
 		side
 		{
 			"id" "6050"
-			"plane" "(-392 240 246) (-392 272 246) (-352 272 246)"
+			"plane" "(-382 240 246) (-382 272 246) (-342 272 246)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 -1 0 0] 0.25"
@@ -56322,10 +56322,10 @@ entity
 {
 	"id" "98032"
 	"StartDisabled" "0"
-	"speed" "2000"
+	"speed" "480"
 	"spawnflags" "64"
-	"pushdir" "-80 180 0"
-	"origin" "372 256 242"
+	"pushdir" "0 180 0"
+	"origin" "362 256 242"
 	"alternateticksfix" "0"
 	"classname" "trigger_push"
 	solid
@@ -56334,7 +56334,7 @@ entity
 		side
 		{
 			"id" "6052"
-			"plane" "(392 240 246) (392 240 238) (352 240 238)"
+			"plane" "(382 240 246) (382 240 238) (342 240 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[-1 0 0 0] 0.25"
@@ -56344,7 +56344,7 @@ entity
 		side
 		{
 			"id" "6053"
-			"plane" "(352 272 246) (352 272 238) (392 272 238)"
+			"plane" "(342 272 246) (342 272 238) (382 272 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[-1 0 0 0] 0.25"
@@ -56354,7 +56354,7 @@ entity
 		side
 		{
 			"id" "6054"
-			"plane" "(352 272 238) (352 240 238) (392 240 238)"
+			"plane" "(342 272 238) (342 240 238) (382 240 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -56364,7 +56364,7 @@ entity
 		side
 		{
 			"id" "6055"
-			"plane" "(352 240 246) (352 272 246) (392 272 246)"
+			"plane" "(342 240 246) (342 272 246) (382 272 246)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -56374,7 +56374,7 @@ entity
 		side
 		{
 			"id" "6056"
-			"plane" "(352 240 246) (352 240 238) (352 272 238)"
+			"plane" "(342 240 246) (342 240 238) (342 272 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
@@ -56384,7 +56384,7 @@ entity
 		side
 		{
 			"id" "6057"
-			"plane" "(392 272 246) (392 272 238) (392 240 238)"
+			"plane" "(382 272 246) (382 272 238) (382 240 238)"
 			"smoothing_groups" "0"
 			"material" "tools/toolstrigger"
 			"uaxis" "[0 1 0 0] 0.25"
