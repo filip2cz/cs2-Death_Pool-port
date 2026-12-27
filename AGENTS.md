@@ -9,7 +9,7 @@ This repository contains a port of the Death Pool map from the [CS:GO Workshop](
 - `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` — current editable Source 2 input. ResourceCompiler builds this file.
 - `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf` — decompiled and modified Source 1 VMF kept for reference. It is not a Source 2 map and ResourceCompiler cannot compile it directly.
 - `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/` — the six prefabs referenced by the VMAP; keep them when editing the map.
-- `content/csgo_addons/death_pool_port/models/props_downtown/door_interior_112_01.smd` — render source for the restroom door. Its companion `door_interior_112_01_physics.smd` supplies the collision mesh.
+- `content/csgo_addons/death_pool_port/models/props_downtown/door_interior_112_01.vmdl` — shared by all eight rotating doors. It imports the render source `door_interior_112_01.smd` and the collision source `door_interior_112_01_physics.smd`. The matching frame is `door_metal_112.vmdl`.
 - `content/csgo_addons/death_pool_port/materials/`, `models/`, `sounds/`, `soundevents/`, and `lighting/postprocessing/` — source add-on assets.
 - `game/csgo_addons/death_pool_port/` — compiled runtime add-on, including `addoninfo.txt`, compiled assets, and `maps/fy_death_pool.vpk`.
 - `dist/death_pool_port-runtime.zip` — portable runtime package for another PC. The archive has a `death_pool_port` folder at its root and uses portable `/` path separators. Extract it into `<CS2>/game/csgo_addons/`. It contains 86 runtime files, including the map VPK, compiled door model, and manually compiled map post-processing dependency.
@@ -25,7 +25,7 @@ After every project change, update **both this `AGENTS.md` and `README.md`** so 
 
 ResourceCompiler built the map with **90 compiled, 0 failed, 0 skipped**. `fy_death_pool.vpk` is 9,177,875 bytes; its MD5 is `1ba238a2eeb69055a58e6e0f94ac7e26`. The build took 66:34, mostly VIS and lighting bake. The user confirmed that the Workshop version now renders normally after the compiled post-processing dependency was added.
 
-A later in-game walk-through found restroom door panels flat on the floor. The render SMD bounds had height along X (`0.24` to `111.371`) while the physics SMD had height along Z (`0.24` to `111.371`). The render mesh was rotated with positions `(x,y,z) -> (-z,y,x)` and normals `(-nz,ny,nx)` for all 2,484 vertices. The door model compiled successfully, its `.vmdl_c` is 19,757 bytes, and the corrected runtime package was uploaded to the existing Unlisted Workshop item at 20:42 on 2026-12-27. The user still needs to verify the door in-game.
+The user confirmed that the 20:42 update made the door panels stand upright. The user then reported that closed doors were rotated 90° clockwise, so one open position covered the doorway and the other went into the wall. The 21:00 update realigns both meshes. ResourceCompiler reported **1 compiled, 0 failed, 0 skipped** for the model. The latest `.vmdl_c` is 19,598 bytes. The in-game swing and collision check is still outstanding.
 
 The map lighting prefab references `lighting/postprocessing/fy_death_pool/fy_death_pool.vpost`. The map build omitted the compiled `.vpost_c`, so that source was compiled separately and added to the runtime add-on and ZIP. The user then confirmed normal rendering. The source `.vpost` has an empty layer list.
 
@@ -56,10 +56,10 @@ The Workshop Tools launcher's **Launch Tools** button crashes before the Asset B
 
 A portable CS2 Workshop Manager CLI v1.5.0 is installed outside the repository at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. It talks to the running Steam client and does not need the CS2 renderer. Steam must be running and logged into the intended publishing account. `contents --addon death_pool_port` reports 86 files / 18.77 MB, including the current `maps/fy_death_pool.vpk` and door model; temporary `_vrad3` outputs are excluded.
 
-The Workshop item is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Unlisted**. The initial upload was 18.64 MB. The map and post-processing update was uploaded at 20:19, and the door model update was uploaded at 20:42 on 2026-12-27. The CLI `list` command confirmed the latest item as Unlisted at 18.77 MB. A previous update briefly changed visibility to Private; it was corrected immediately. Always include `--visibility unlisted`, keep using item ID `3864593697`, and verify with `list` after uploads.
+The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Unlisted**. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42 and the frame alignment at 21:00. Steam logged successful upload of manifest `6642531044983931463`. The CLI `list` command confirmed Unlisted visibility and 18.77 MB. A previous update briefly changed visibility to Private. Always include `--visibility unlisted`, keep using item ID `3864593697`, and verify with `list` after uploads.
 
 ```powershell
-& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility unlisted --changenote 'Fix door model orientation'
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility unlisted --changenote 'Align doors and collision meshes with their frames'
 ```
 
 ### Map build
@@ -85,17 +85,25 @@ Copy the resulting `game/csgo_addons/death_pool_port/lighting/postprocessing/fy_
 
 ### Door model build
 
-The model-only fix does not require baking the map again. Copy the edited render SMD from the repository into the matching Steam `content/csgo_addons/death_pool_port/models/props_downtown/` folder, then compile its `.vmdl`:
+The environment prefab pairs each `prop_door_rotating` with a static frame at the same XY and yaw. The door origin is one unit above the frame origin. All eight use `spawnpos 0`, `distance 90` and `opendir 0`. Use `dmxconvert.exe -i <prefab.vmap> -o <scratch.kv2> -oe keyvalues2 -of vmap -nop4` to inspect the prefab without overwriting it.
+
+The first correction mapped render positions and normals from `(x,y,z)` to `(-z,y,x)` to put height on Z. The subsequent yaw correction mapped both meshes from `(x,y,z)` to `(-y,x,z)` around the hinge, including normals. These rotations are already in the SMD files. Setting only ModelDoc's render `import_rotation` had no effect on the compiled render bounds here. Keep the physics `offset_angles` at zero.
+
+At full scale the upright panel extended slightly beyond the latch side and lintel. Both VMDL `import_scale` values are now `0.99`. The compiled panel spans local Y from 0.764 to 54.712 and reaches Z 110.257 relative to the hinge. In frame coordinates the top is at Z 111.257, just under the lintel at 111.437. The frame opens along +Y. Inspect the render and physics bounds with `resourceinfo.exe -i <door.vmdl_c> -all` after a rebuild.
+
+For door-only changes, copy both SMD files and the VMDL into the matching Steam `content/csgo_addons/death_pool_port/models/props_downtown/` folder. Compile the model independently of the map bake.
 
 ```powershell
 $mesa='C:\Users\admin\scoop\apps\mesa3d\current\x64'
 $env:PATH="$mesa;$env:PATH"
 $env:VK_ICD_FILENAMES="$mesa\lvp_icd.x86_64.json"
 $env:VK_DRIVER_FILES="$mesa\lvp_icd.x86_64.json"
-& '<SteamRoot>\game\bin\win64\resourcecompiler.exe' -vulkan -threads 3 -f -i '<SteamRoot>\content\csgo_addons\death_pool_port\models\props_downtown\door_interior_112_01.vmdl' -game '<SteamRoot>\game\csgo' -nop4
+& '<SteamRoot>\game\bin\win64\resourcecompiler.exe' -vulkan -threads 3 -fshallow -i '<SteamRoot>\content\csgo_addons\death_pool_port\models\props_downtown\door_interior_112_01.vmdl' -game '<SteamRoot>\game\csgo' -nop4 -noassert
 ```
 
 Copy the resulting `game/csgo_addons/death_pool_port/models/props_downtown/door_interior_112_01.vmdl_c` into the repository runtime add-on. Rebuild `dist/death_pool_port-runtime.zip` with `/` separators and update item `3864593697` using `--visibility unlisted`.
+
+The 21:00 Workshop upload changed only the compiled door model relative to 20:42. The repository runtime and ZIP also picked up the previously published `materials/models/props_downtown/door01.vmat_c` so their 86 files match the Workshop payload. The inner map VPK is unchanged. For the Linux download check in README, use the SHA-256 of `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` after packing. Refresh that hash and the Steam manifest ID after each upload.
 
 ## Test on another PC
 
@@ -103,6 +111,6 @@ Extract `dist/death_pool_port-runtime.zip` into the CS2 `game/csgo_addons/` dire
 
 The local ZIP launch path remains unresolved. On the Linux test PC, `map fy_death_pool` returned `invalid map name`; `map_workshop death_pool_port fy_death_pool` then reported that the map was not installed. Do not claim that the local ZIP method works yet.
 
-The Unlisted Workshop item is `3864593697`. Use `map_workshop 3864593697 fy_death_pool` or open its link, subscribe, and start it from the Workshop Maps menu. The user confirmed that the latest tested version renders correctly. The door orientation correction has been uploaded, but its in-game result is not yet confirmed. Refresh the subscribed Workshop item before testing the door.
+For the confirmed launch path, subscribe to item `3864593697`, wait for Steam to finish downloading and start it from Workshop Maps or use `map_workshop 3864593697 fy_death_pool`. Check the installed version using README. Verify that a closed door fills the frame and blocks passage. Open it from each side, closing it between attempts, and check that players can pass. The VM cannot confirm in-game movement.
 
 The ZIP uses standard `/` separators and contains the map VPK. Add `-condebug` to Steam Launch Options to save diagnostics; the log is at `<CS2>/game/csgo/console.log`.
