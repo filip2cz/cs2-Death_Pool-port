@@ -11,7 +11,7 @@ Tento repozitář obsahuje port mapy Death Pool z [CS:GO Workshopu](https://stea
 - `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/` — šest prefabů, na které odkazuje `.vmap`; při úpravě mapy je zachovej.
 - `content/csgo_addons/death_pool_port/materials/`, `models/`, `sounds/`, `soundevents/` a `lighting/postprocessing/` — zdrojové assety addonu.
 - `game/csgo_addons/death_pool_port/` — zkompilovaný runtime addon včetně `addoninfo.txt`, assetů a `maps/fy_death_pool.vpk`.
-- `dist/death_pool_port-runtime.zip` — přenosný runtime balíček pro jiné PC. ZIP má v kořeni složku `death_pool_port`; rozbal ji do `<CS2>/game/csgo_addons/`.
+- `dist/death_pool_port-runtime.zip` — přenosný runtime balíček pro jiné PC. ZIP má v kořeni složku `death_pool_port` a používá přenosné `/` oddělovače cest; rozbal ji do `<CS2>/game/csgo_addons/`. Obsahuje všech 85 runtime souborů včetně mapového VPK.
 - `.work/` — lokální pracovní data, původní BSP a diagnostika. Je ignorovaná Gitem a není potřeba pro běžný build.
 
 Upravuj zdrojové soubory pod `content/`. Soubory pod `game/` a ZIP v `dist/` jsou build výstup; po změně zdroje je znovu vytvoř.
@@ -58,10 +58,12 @@ Přidej `-i <SteamRoot>/content/csgo_addons/death_pool_port/maps/fy_death_pool.v
 
 ## Test na jiném PC
 
-Na cílovém PC rozbal `dist/death_pool_port-runtime.zip` do složky CS2 `game/csgo_addons/`. Ve Steamu u CS2 nastav Launch Options:
+Na cílovém PC rozbal `dist/death_pool_port-runtime.zip` do složky CS2 `game/csgo_addons/`. Pak spusť CS2 a v konzoli načti místní addon map příkazem:
 
 ```text
--addon death_pool_port +map fy_death_pool
+map_workshop death_pool_port fy_death_pool
 ```
 
-Případně spusť hru s `-addon death_pool_port` a v konzoli zadej `map fy_death_pool`. Workshop Tools nejsou pro spuštění už zkompilovaného runtime addonu nutné. Pokud mapu hra nenajde, ověř strukturu `game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk` a že se addon při startu připojil.
+Syntaxe je `map_workshop <addon> <map>`. Workshop Tools nejsou pro spuštění už zkompilovaného runtime addonu nutné. Pro ukládání diagnostiky přidej do Launch Options `-condebug`; log pak leží v `<CS2>/game/csgo/console.log`.
+
+Při testu na Linuxu uživatelův log ukázal argument `-addon death_pool_port`, ale host loop hlásil `addons []` a následný holý `map fy_death_pool` skončil `invalid map name`. Doporučený příkaz pro místní addon je `map_workshop death_pool_port fy_death_pool`; neopakuj samotné `map fy_death_pool` jako jediný způsob připojení addonu. Původní PowerShell ZIP navíc ukládal Windows zpětná lomítka jako oddělovače položek, což se na Linuxu nemusí rozbalit jako adresáře. Archiv byl znovu vytvořen se standardními `/`; ověř cestu `.../game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk`.

@@ -25,19 +25,19 @@ Původní BSP se dekompiloval na 981 brushů a 505 entit. Portovací úpravy zah
 
 ## Přidání do CS2 a spuštění
 
-Hotový runtime addon je připravený v [ZIP balíčku](dist/death_pool_port-runtime.zip). Na cílovém PC:
+Hotový runtime addon je připravený v [ZIP balíčku](dist/death_pool_port-runtime.zip). ZIP používá přenosné `/` oddělovače cest, takže ho lze rozbalit ve Windows i Linuxu. Na cílovém PC:
 
-1. Najdi instalační složku CS2 ve své Steam knihovně. Výchozí cesta bývá `Steam\steamapps\common\Counter-Strike Global Offensive`.
-2. Rozbal ZIP do podsložky `game\csgo_addons` uvnitř této složky. Výsledná cesta k mapě musí být například `...\Counter-Strike Global Offensive\game\csgo_addons\death_pool_port\maps\fy_death_pool.vpk`.
-3. Ve Steamu otevři **Knihovna → Counter-Strike 2 → Vlastnosti → Obecné → Možnosti spuštění** a vlož:
+1. Najdi instalační složku CS2 ve své Steam knihovně. Na Linuxu bývá `~/.local/share/Steam/steamapps/common/Counter-Strike Global Offensive`; na Windows `Steam\steamapps\common\Counter-Strike Global Offensive`. Steam knihovnu můžeš mít i jinde.
+2. Rozbal ZIP do podsložky `game/csgo_addons` uvnitř této složky. Výsledná cesta k mapě musí být například `.../Counter-Strike Global Offensive/game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk`.
+3. Spusť CS2 běžným způsobem, otevři vývojářskou konzoli a zadej:
 
    ```text
-   -addon death_pool_port +map fy_death_pool
+   map_workshop death_pool_port fy_death_pool
    ```
 
-4. Spusť CS2. Hra připojí addon a načte mapu `fy_death_pool`.
+Příkaz má tvar `map_workshop <addon> <map>`. Konzoli případně zapni v **Nastavení → Klávesnice/myš → Toggle Console**. Pro spuštění hotové mapy nejsou Workshop Tools potřeba. Pokud chceš uložit výpis konzole, přidej do Steam launch options `-condebug`; log se vytvoří v `<CS2>/game/csgo/console.log`.
 
-Pokud už hra běží, po nastavení `-addon death_pool_port` ji restartuj. Potom můžeš mapu načíst kdykoli v konzoli příkazem `map fy_death_pool`. Konzoli případně zapni v **Nastavení → Klávesnice/myš → Toggle Console**. Pro spuštění hotové mapy nejsou Workshop Tools potřeba.
+Jestli konzole vypíše `invalid map name`, ověř, že VPK leží přesně v `game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk` a že jsi zadal celý příkaz `map_workshop death_pool_port fy_death_pool`.
 
 ## Otevření zdroje ve Workshop Tools
 
