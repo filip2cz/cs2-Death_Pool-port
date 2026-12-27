@@ -69645,57 +69645,57 @@ entity
 {
 	"id" "100317"
 	"classname" "info_player_terrorist"
-	"angles" "0 270 0"
-	"origin" "272 -816 232"
+	"angles" "0 90 0"
+	"origin" "-224 -896 84"
 }
 entity
 {
 	"id" "100318"
 	"classname" "info_player_terrorist"
-	"angles" "0 270 0"
-	"origin" "272 -816 232"
+	"angles" "0 90 0"
+	"origin" "224 -896 84"
 }
 entity
 {
 	"id" "100319"
 	"classname" "info_player_terrorist"
-	"angles" "0 270 0"
-	"origin" "272 -816 232"
+	"angles" "0 90 0"
+	"origin" "-224 -896 232"
 }
 entity
 {
 	"id" "100320"
 	"classname" "info_player_terrorist"
-	"angles" "0 270 0"
-	"origin" "272 -816 232"
+	"angles" "0 90 0"
+	"origin" "224 -896 232"
 }
 entity
 {
 	"id" "100321"
 	"classname" "info_player_counterterrorist"
 	"angles" "0 270 0"
-	"origin" "272 -816 232"
+	"origin" "-224 1408 84"
 }
 entity
 {
 	"id" "100322"
 	"classname" "info_player_counterterrorist"
 	"angles" "0 270 0"
-	"origin" "272 -816 232"
+	"origin" "224 1408 84"
 }
 entity
 {
 	"id" "100323"
 	"classname" "info_player_counterterrorist"
 	"angles" "0 270 0"
-	"origin" "272 -816 232"
+	"origin" "-224 1408 232"
 }
 entity
 {
 	"id" "100324"
 	"classname" "info_player_counterterrorist"
 	"angles" "0 270 0"
-	"origin" "272 -816 232"
+	"origin" "224 1408 232"
 }
 cameras
 {

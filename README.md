@@ -1,23 +1,26 @@
 # Death Pool — CS2 port
 
-The original [Death Pool for CS:GO](https://steamcommunity.com/sharedfiles/filedetails/?id=631383537) is available as an [Unlisted CS2 port](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697). The add-on is `death_pool_port` and the map is `fy_death_pool`.
+Play [Death Pool for CS2 on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697). This is a port of the [original CS:GO map](https://steamcommunity.com/sharedfiles/filedetails/?id=631383537). The add-on is `death_pool_port` and the map is `fy_death_pool`.
 
 ## Port status
 
-Players have confirmed that the Workshop map loads, the global rendering issue is fixed and the restroom doors work. Swimming and surfacing worked before the water changes. The new water visuals still need an in-game check.
+Players have confirmed that the Workshop map loads and the rendering, restroom doors and water work. The latest update adds bot navigation. A local CS2 dedicated server running Casual filled both teams automatically and accepted manual bot additions. See [Casual with bots](#casual-with-bots).
 
 - [Source VMF](content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf) is the decompiled Source 1 map with porting changes.
 - [Source VMAP](content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap) is the current editable Source 2 Hammer map. Its prefab dependencies are in `maps/prefabs/fy_death_pool/`.
+- The [navigation prefab](content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/fy_death_pool_nav_prefab.vmap) contains the walkable seeds. The [gameplay prefab](content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/fy_death_pool_gameplay.vmap) contains the team spawns.
 - The [shared door model](content/csgo_addons/death_pool_port/models/props_downtown/door_interior_112_01.vmdl) imports separate render and collision meshes from the two adjacent SMD files.
 - The [pool material](content/csgo_addons/death_pool_port/materials/death_pool/pool_water.vmat) uses a pair of height and normal textures for ripples. The [underwater profile](content/csgo_addons/death_pool_port/lighting/postprocessing/fy_death_pool/underwater.vpost) applies a cool tint within the water volumes.
 - [Runtime VPK](game/csgo_addons/death_pool_port/maps/fy_death_pool.vpk) contains the compiled map and its map resources.
 - [Compiled add-on assets](game/csgo_addons/death_pool_port/) include models, materials, sounds, and post-processing.
 
-ResourceCompiler reported 92 compiled, 0 failed and 1 skipped. It wrote and checked a 7,937,504-byte map VPK. This build took 78 minutes and 12 seconds on the VM using Mesa llvmpipe through Vulkan.
+The incremental bot update took 2 minutes and 6 seconds. ResourceCompiler reported 33 compiled, 0 failed and 1 skipped. It wrote and checked an 8,267,107-byte map VPK. The existing lighting, visibility and world geometry are unchanged.
 
 ## Map changes
 
-The original BSP was decompiled into 981 brushes and 505 entities. Porting changes include configuring 114 lights, adding 8 spawns for 20 players per team, and fixing 4 thin `trigger_push` pads.
+The original BSP was decompiled into 981 brushes and 505 entities. Porting changes include configuring 114 lights and fixing 4 thin `trigger_push` pads.
+
+The eight additional spawns now have separate positions on their own team's side, giving each team 20 distinct starts. Twelve `point_nav_walkable` entities generated 1,787 navigation areas. All 40 starts sit over navigable ground, with paths to every opposing start.
 
 The water update keeps all six swimming volumes. Only the main pool and the two side shafts have visible surfaces. The material renders from both sides with a gentler depth tint. The visibility calculation now ignores water meshes so the hall and the connecting tunnels can remain visible underwater.
 
@@ -25,15 +28,16 @@ The compiled visibility data now allows all 420 sampled views from the main pool
 
 ## Known output limitations
 
-- The compiler found no walkable seeds. Players can spawn, but bots have no navigation mesh.
+- Ten of the twelve ladders have incomplete navigation links. Bots can reach the opposing starts without ladders, but may skip some ladder routes.
+- The map supplies weapons on the ground and has no buy zones. The server logs a warning when a bot spawns outside a buy zone.
 - The map has no `toolslightmapres` volume. Lighting was baked, but the compiler warned that lightmap resolution may be suboptimal.
-- The compiler warned about a hull on the upper pool volume (`unnamed_3_1306`). All six main water hulls match the previous build. Removing the hidden tunnel surfaces also removed thin extra hulls at both tunnel ceilings. Swimming through both passages still needs a playtest.
+- The compiler warned about a hull on the upper pool volume (`unnamed_3_1306`). The compiled map retains all six main water hulls.
 
 ## Install and run in CS2
 
 ### Steam Workshop
 
-1. Subscribe to [Death Pool (CS2 port)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697). The item is **Unlisted**, so use this direct link.
+1. Subscribe to the **Public** [Death Pool (CS2 port)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) Workshop item.
 2. Let Steam finish downloading the Workshop content. Restart CS2 if it was open during the update.
 3. Choose **Play → Workshop Maps → Death Pool**, or run this in the CS2 console.
 
@@ -41,13 +45,34 @@ The compiled visibility data now allows all 420 sampled views from the main pool
 map_workshop 3864593697 fy_death_pool
 ```
 
-The water update was published on 2026-12-27 at 22:46 CET. Steam reports 17.81 MB and manifest `4074303028684429979`. On Linux, run this command from the Steam library containing CS2 to verify the downloaded Workshop package.
+The bot update was published on 2026-12-27 at 23:12 CET. Steam reports 18.13 MB and manifest `1593802989321040043`. On Linux, run this command from the Steam library containing CS2 to verify the downloaded Workshop package.
 
 ```bash
 sha256sum steamapps/workshop/content/730/3864593697/3864593697_000.vpk
 ```
 
-The expected SHA-256 of `3864593697_000.vpk` is `8a4bdea5d96b1f071a12d8a01c8ef8ef3e195b87dfbf37f2e220a62e5706f1c7`. If Steam still has the previous version, close CS2, unsubscribe, restart Steam and subscribe again.
+The expected SHA-256 of `3864593697_000.vpk` is `ec3a162ff9b92cf7287cecdda3b837dfb65ba8e263d2e074f46acd6a4ad328c7`. If Steam still has the previous version, close CS2, unsubscribe, restart Steam and subscribe again.
+
+### Casual with bots
+
+Start a local Workshop match in **Casual** and join a team. If you have an empty game, run these commands in the host console to fill the match to ten players, including humans.
+
+```text
+bot_quota_mode fill
+bot_quota 10
+```
+
+For manual control, the following commands first remove all current bots, then add one to each team. Repeat the last two commands as needed. Use `status` to check the bot count.
+
+```text
+bot_kick
+bot_quota_mode normal
+bot_quota 0
+bot_add_ct
+bot_add_t
+```
+
+These settings apply to the session. The map leaves the host's bot quota and team rules alone. A full team or a full server can prevent additional bots from joining.
 
 ### Local ZIP
 
@@ -61,13 +86,13 @@ The local ZIP launch method is still unresolved. On the Linux test PC, `map fy_d
 
 ## Publishing updates
 
-Steam must be running and signed into the publishing account before using the portable uploader at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. Keep the existing ID, set Unlisted visibility explicitly and use a change note describing the update.
+Steam must be running and signed into the publishing account before using the portable uploader at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. Keep the existing ID, set Public visibility explicitly and use a change note describing the update.
 
 ```powershell
-& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility unlisted --changenote 'Update pool surfaces and underwater visibility'
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Enable bots in Casual and separate overlapping team spawns'
 ```
 
-The Workshop package, repository runtime and ZIP contain the same 92 files. Their paths, sizes and SHA-256 hashes were checked after publishing. The ZIP is 13,626,747 bytes.
+The Workshop package, repository runtime and ZIP contain the same 92 files. Their paths, sizes and SHA-256 hashes were checked after publishing. The ZIP is 13,816,711 bytes.
 
 ## Rendering and in-game checks
 
@@ -75,7 +100,7 @@ The user confirmed normal rendering after the compiled `lighting/postprocessing/
 
 The confirmed door fix rotates the visible panel and collision mesh 90° counterclockwise about the vertical hinge axis as viewed from above. Both meshes use 99% scale to clear the latch side and top of the frame. The map still allows a 90° swing in either direction.
 
-To check the water update, stand near the pool ladder and look across the surface for dark patches. Dive below the shallow ledge, then look up at the ceiling and diving boards. Swim through both tunnels and look back into the pool. Check for any patches of sky inside the building. The underwater tint should clear as you surface in each shaft and in the main pool.
+For a water regression check, stand near the pool ladder and look across the surface for dark patches. Dive below the shallow ledge, then look up at the ceiling and diving boards. Swim through both tunnels and look back into the pool. The underwater tint should clear as you surface in each shaft and in the main pool.
 
 The Workshop Tools launcher's **Launch Tools** button crashes in this VM before the Asset Browser opens. The CS2 dump reports an access violation in Windows' `d3d10warp.dll` software renderer. The normal CS2 client also fails to start here. Visual checks require another PC.
 
