@@ -9,10 +9,11 @@ This repository contains a port of the Death Pool map from the [CS:GO Workshop](
 - `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` — current editable Source 2 input. ResourceCompiler builds this file.
 - `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf` — decompiled and modified Source 1 VMF kept for reference. It is not a Source 2 map and ResourceCompiler cannot compile it directly.
 - `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/` — the six prefabs referenced by the VMAP; keep them when editing the map.
+- `content/csgo_addons/death_pool_port/materials/death_pool/` — the pool material, ripple height texture and matching normal texture. The lighting prefab also uses `lighting/postprocessing/fy_death_pool/underwater.vpost`.
 - `content/csgo_addons/death_pool_port/models/props_downtown/door_interior_112_01.vmdl` — shared by all eight rotating doors. It imports the render source `door_interior_112_01.smd` and the collision source `door_interior_112_01_physics.smd`. The matching frame is `door_metal_112.vmdl`.
 - `content/csgo_addons/death_pool_port/materials/`, `models/`, `sounds/`, `soundevents/`, and `lighting/postprocessing/` — source add-on assets.
 - `game/csgo_addons/death_pool_port/` — compiled runtime add-on, including `addoninfo.txt`, compiled assets, and `maps/fy_death_pool.vpk`.
-- `dist/death_pool_port-runtime.zip` — portable runtime package for another PC. The archive has a `death_pool_port` folder at its root and uses portable `/` path separators. Extract it into `<CS2>/game/csgo_addons/`. It contains 86 runtime files, including the map VPK, compiled door model, and manually compiled map post-processing dependency.
+- `dist/death_pool_port-runtime.zip` — portable runtime package for another PC. The archive has a `death_pool_port` folder at its root and uses portable `/` path separators. Extract it into `<CS2>/game/csgo_addons/`. It contains 92 runtime files, including the map VPK, compiled door model, water material, ripple texture and both map post-processing profiles.
 - `.work/` — ignored local working files, original source backup, build logs, and diagnostics. It is not needed for a normal build.
 
 Edit source files under `content/`. Files under `game/` and the ZIP under `dist/` are build outputs; regenerate them after source changes.
@@ -23,9 +24,9 @@ After every project change, update **both this `AGENTS.md` and `README.md`** so 
 
 ## Build status
 
-ResourceCompiler built the map with **90 compiled, 0 failed, 0 skipped**. `fy_death_pool.vpk` is 9,177,875 bytes; its MD5 is `1ba238a2eeb69055a58e6e0f94ac7e26`. The build took 66:34, mostly VIS and lighting bake. The user confirmed that the Workshop version now renders normally after the compiled post-processing dependency was added.
+The water build finished on 2026-12-27 at 22:39 CET with **92 compiled, 0 failed, 1 skipped**. ResourceCompiler wrote and checked `fy_death_pool.vpk` (7,937,504 bytes, MD5 `9b9ab228476293bbc20000605676a0ee`). The build took 78 minutes and 12 seconds, including about 58 minutes for VIS and 19 minutes for lighting. The new water has passed offline checks. Its appearance and swimming behavior still need an in-game check.
 
-The user confirmed that the 20:42 update made the door panels stand upright. The user then reported that closed doors were rotated 90° clockwise, so one open position covered the doorway and the other went into the wall. The 21:00 update realigns both meshes. ResourceCompiler reported **1 compiled, 0 failed, 0 skipped** for the model. The latest `.vmdl_c` is 19,598 bytes. The in-game swing and collision check is still outstanding.
+The user confirmed that the 20:42 update made the door panels stand upright and the 21:00 update fixed the remaining 90° misalignment in game. ResourceCompiler reported **1 compiled, 0 failed, 0 skipped** for the model. The corrected `.vmdl_c` is 19,598 bytes.
 
 The map lighting prefab references `lighting/postprocessing/fy_death_pool/fy_death_pool.vpost`. The map build omitted the compiled `.vpost_c`, so that source was compiled separately and added to the runtime add-on and ZIP. The user then confirmed normal rendering. The source `.vpost` has an empty layer list.
 
@@ -33,12 +34,25 @@ The map lighting prefab references `lighting/postprocessing/fy_death_pool/fy_dea
 
 - The generated `.nav` has 0 areas because the compiler found no walkable seeds. Players can spawn, but bots have no navigation mesh.
 - The map has no `toolslightmapres` volume. Lighting was baked, but the compiler warned that lightmap resolution may be suboptimal.
-- Physics hull creation failed for two converted entities: `unnamed_3_1306` and `unnamed_3_1308`.
+- `ExtrudeReplaceHull` warned about mesh 1307 of `unnamed_3_1306` only. The compiled PHYS data contains the full upper pool hull with its original extents. All six primary water hulls match the preceding release.
+- The log also records a missing `scripts/detail_prop_types.vdata_c` and a Fossilize application filter warning. Neither stopped the build.
 - VRAD printed non-fatal assert messages while using the software Vulkan renderer. ResourceCompiler exited with code 0 and wrote and checked the VPK.
 
 ## Porting changes
 
 The original BSP was decompiled into 981 brushes and 505 entities. The VMF includes 114 configured lights, 8 added spawns for 20 players per team, and fixes for four thin `trigger_push` pads. Source1Import removed `func_areaportal`, `shadow_control`, and `water_lod_control`.
+
+### Pool surfaces and underwater visibility
+
+The user confirmed swimming and surfacing worked before the visual update. The old visibility data excluded the hall when viewed from the lower basin and excluded the basin from both tunnels. The import also put the same water material on six faces at three different heights.
+
+- In `fy_death_pool_environment_prefab.vmap`, keep the six `func_water` entities and their dimensions. The new meshes have `visexclude=1` and shadows disabled. Only nodes 1306, 1312 and 1314 draw a surface at Z = 52. Node 1308 ends at Z = 0 and connectors 1310 and 1316 end at Z = -112. All faces of those three submerged volumes use `toolsnodraw`.
+- `materials/death_pool/pool_water.vmat` uses `csgo_water_fancy.vfx` with backfaces, refraction, a 532-unit depth setting and a muted reflection color. The two tileable 256×256 TGA files compile together into one ripple texture.
+- In `fy_death_pool_lighting_prefab.vmap`, the original global profile remains on node 4. Nodes 6, 8, 10, 12, 14 and 16 are local `post_processing_volume` entities matching the six water boxes in order. They use `underwater.vpost`, the same exposure limits as the master, and a 0.12-second fade. Node 18 is a map-wide 32-unit `visibility_hint` for the VIS rebuild. Keep VIS enabled.
+
+The compiled map contains three water quads at Z = 52. All six `func_water` origins and primary PHYS hulls match the previous build. Each underwater color volume has the same origin and bounds as its corresponding water box. Removing the two hidden tunnel surfaces also removed their one-unit auxiliary hulls at Z = -112 to -111. The compiled collision group for 1310 and 1316 changed from `conditionallysolid` with a water interaction tag to `default`, matching the two main basin volumes. Check swimming in both tunnels in game.
+
+The local diagnostic under `.work/water/visibility/` uses the Scoop .NET SDK and ValveResourceFormat 21.2.7894 to query `world_visibility.vvis_c`. These tools are optional for building the map. In `.work/water/built/pvs-results.txt`, the new potentially visible set allows 420/420 sampled views from the main pool to the hall (previously 105/420), 36/36 through the tunnels into the basin (previously 0/36), and 108/108 looking up in each side shaft. The reverse directions also passed. This checks visibility culling only. The VM cannot confirm surface shading or the underwater fade.
 
 ## Build environment and failure history
 
@@ -54,12 +68,12 @@ The normal CS2 client cannot render on this VM: DirectX selected Microsoft Basic
 
 The Workshop Tools launcher's **Launch Tools** button crashes before the Asset Browser opens. The latest CS2 minidump (`game/bin/win64/cs2_2026_1227_194541_0_accessviolation.mdmp`) reports exception `0xC0000005` with the faulting address in Windows `d3d10warp.dll`. Treat this as a VM graphics failure, not a map-specific failure.
 
-A portable CS2 Workshop Manager CLI v1.5.0 is installed outside the repository at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. It talks to the running Steam client and does not need the CS2 renderer. Steam must be running and logged into the intended publishing account. `contents --addon death_pool_port` reports 86 files / 18.77 MB, including the current `maps/fy_death_pool.vpk` and door model; temporary `_vrad3` outputs are excluded.
+A portable CS2 Workshop Manager CLI v1.5.0 is installed outside the repository at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. It talks to the running Steam client and does not need the CS2 renderer. Steam must be running and logged into the intended publishing account. `contents --addon death_pool_port` reports 92 files / 17.81 MB. Temporary `_vrad3` outputs are excluded.
 
-The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Unlisted**. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42 and the frame alignment at 21:00. Steam logged successful upload of manifest `6642531044983931463`. The CLI `list` command confirmed Unlisted visibility and 18.77 MB. A previous update briefly changed visibility to Private. Always include `--visibility unlisted`, keep using item ID `3864593697`, and verify with `list` after uploads.
+The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Unlisted**. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00 and the water update at 22:46. Steam logged successful upload of water manifest `4074303028684429979`. The CLI `list` command confirmed Unlisted visibility and 17.81 MB. A previous update briefly changed visibility to Private. Always include `--visibility unlisted`, keep using item ID `3864593697`, and verify with `list` after uploads.
 
 ```powershell
-& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility unlisted --changenote 'Align doors and collision meshes with their frames'
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility unlisted --changenote 'Update pool surfaces and underwater visibility'
 ```
 
 ### Map build
@@ -75,13 +89,22 @@ Build `content/.../maps/fy_death_pool.vmap` with the add-on game root at `game/c
 
 Set `-i <SteamRoot>/content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` and `-game <SteamRoot>/game/csgo`. Check the current exit code and VPK output; do not use an old `.work` log as the source of truth. Do not copy temporary VRAD data (`_vrad3`) into the repository.
 
-After compiling the map, compile the referenced post-processing source separately because the map build did not produce it:
+Compile `materials/death_pool/pool_water.vmat` before the map. Compile the two profiles separately because the map build can omit them. On this VM, set the process-local Mesa variables shown in the door section. With `$cs` set to the Steam game installation directory, run the following for the individual assets.
 
-```text
-<SteamRoot>/game/bin/win64/resourcecompiler.exe -i <SteamRoot>/content/csgo_addons/death_pool_port/lighting/postprocessing/fy_death_pool/fy_death_pool.vpost -game <SteamRoot>/game/csgo -nop4
+```powershell
+$src = "$cs\content\csgo_addons\death_pool_port"
+$assets = @(
+    'materials\death_pool\pool_water.vmat'
+    'lighting\postprocessing\fy_death_pool\fy_death_pool.vpost'
+    'lighting\postprocessing\fy_death_pool\underwater.vpost'
+)
+foreach ($asset in $assets) {
+    & "$cs\game\bin\win64\resourcecompiler.exe" -vulkan -threads 3 -fshallow -i "$src\$asset" -game "$cs\game\csgo" -nop4 -noassert
+    if ($LASTEXITCODE -ne 0) { throw "Compile failed for $asset" }
+}
 ```
 
-Copy the resulting `game/csgo_addons/death_pool_port/lighting/postprocessing/fy_death_pool/fy_death_pool.vpost_c` into the repository runtime add-on before rebuilding the ZIP and uploading.
+Sync the compiled map, both `.vpost_c` files, the `.vmat_c` and every texture it references into the repository runtime. The material currently needs the ripple texture under `materials/death_pool/` and three compiler-generated textures under `materials/default/`. Inspect the material's `DATA` block with `resourceinfo.exe` if the names change. Rebuild the ZIP and check the package with `upload --addon death_pool_port --id 3864593697 --visibility unlisted --stage_only` before publishing.
 
 ### Door model build
 
@@ -103,7 +126,9 @@ $env:VK_DRIVER_FILES="$mesa\lvp_icd.x86_64.json"
 
 Copy the resulting `game/csgo_addons/death_pool_port/models/props_downtown/door_interior_112_01.vmdl_c` into the repository runtime add-on. Rebuild `dist/death_pool_port-runtime.zip` with `/` separators and update item `3864593697` using `--visibility unlisted`.
 
-The 21:00 Workshop upload changed only the compiled door model relative to 20:42. The repository runtime and ZIP also picked up the previously published `materials/models/props_downtown/door01.vmat_c` so their 86 files match the Workshop payload. The inner map VPK is unchanged. For the Linux download check in README, use the SHA-256 of `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` after packing. Refresh that hash and the Steam manifest ID after each upload.
+### Package verification
+
+The water release replaced the inner map VPK and added six files. All 92 file paths, sizes and SHA-256 hashes matched across the packed Workshop payload, repository runtime and ZIP after upload. The door model and material are unchanged. For the Linux download check in README, hash `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` (18,672,404 bytes, SHA-256 `8a4bdea5d96b1f071a12d8a01c8ef8ef3e195b87dfbf37f2e220a62e5706f1c7`). Refresh that hash and the Steam manifest ID after each upload.
 
 ## Test on another PC
 
@@ -111,6 +136,6 @@ Extract `dist/death_pool_port-runtime.zip` into the CS2 `game/csgo_addons/` dire
 
 The local ZIP launch path remains unresolved. On the Linux test PC, `map fy_death_pool` returned `invalid map name`; `map_workshop death_pool_port fy_death_pool` then reported that the map was not installed. Do not claim that the local ZIP method works yet.
 
-For the confirmed launch path, subscribe to item `3864593697`, wait for Steam to finish downloading and start it from Workshop Maps or use `map_workshop 3864593697 fy_death_pool`. Check the installed version using README. Verify that a closed door fills the frame and blocks passage. Open it from each side, closing it between attempts, and check that players can pass. The VM cannot confirm in-game movement.
+For the confirmed launch path, subscribe to item `3864593697`, wait for Steam to finish downloading and start it from Workshop Maps or use `map_workshop 3864593697 fy_death_pool`. Check the installed version using README. Examine the water from the ladder, look up at the ceiling from the deep end, swim through both tunnels and surface in both shafts. Check for missing geometry, loss of swimming and a tint that persists above water.
 
 The ZIP uses standard `/` separators and contains the map VPK. Add `-condebug` to Steam Launch Options to save diagnostics; the log is at `<CS2>/game/csgo/console.log`.
