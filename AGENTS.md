@@ -8,13 +8,14 @@ This repository contains a port of the Death Pool map from the [CS:GO Workshop](
 
 - `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` — current editable Source 2 input. ResourceCompiler builds this file.
 - `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf` — decompiled and modified Source 1 VMF kept for reference. It is not a Source 2 map and ResourceCompiler cannot compile it directly.
-- `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/` — the six prefabs referenced by the VMAP. Keep all six when editing. The `fy_death_pool_nav_prefab.vmap` file provides the navigation seeds and `fy_death_pool_gameplay.vmap` contains the team spawns and diving board triggers.
+- `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/` — the six prefabs referenced by the VMAP. Keep all six when editing. The `fy_death_pool_nav_prefab.vmap` file contains the navigation seeds, exclusion volumes, route markup and the bot script entity. The file `fy_death_pool_gameplay.vmap` contains the team spawns and diving board triggers.
 - `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/fy_death_pool_environment_prefab.vmap` — the rotating doors, their sound overrides, frames and pool geometry.
 - `content/csgo_addons/death_pool_port/materials/death_pool/` — the pool material, ripple height texture and matching normal texture. The lighting prefab also uses `lighting/postprocessing/fy_death_pool/underwater.vpost`.
 - `content/csgo_addons/death_pool_port/models/props_downtown/door_interior_112_01.vmdl` — shared by all eight rotating doors. It imports the render source `door_interior_112_01.smd` and the collision source `door_interior_112_01_physics.smd`. The matching frame is `door_metal_112.vmdl`.
 - `content/csgo_addons/death_pool_port/materials/`, `models/`, `sounds/`, `soundevents/`, and `lighting/postprocessing/` — source add-on assets.
+- `content/csgo_addons/death_pool_port/maps/scripts/death_pool_bots.js` — server-side edge and spawn ladder avoidance and upper stair routes. Ship the compiled `maps/scripts/death_pool_bots.vjs_c` beside the map in the add-on.
 - `game/csgo_addons/death_pool_port/` — compiled runtime add-on, including `addoninfo.txt`, compiled assets, and `maps/fy_death_pool.vpk`.
-- `dist/death_pool_port-runtime.zip` — portable runtime package for another PC. The archive has a `death_pool_port` folder at its root and uses portable `/` path separators. Extract it into `<CS2>/game/csgo_addons/`. It contains 92 runtime files, including the map VPK, compiled door model, water material, ripple texture and both map post-processing profiles.
+- `dist/death_pool_port-runtime.zip` — portable runtime package for another PC. The archive has a `death_pool_port` folder at its root and uses portable `/` path separators. Extract it into `<CS2>/game/csgo_addons/`. It contains 93 runtime files, including the map VPK, bot script, compiled door model, water material, ripple texture and both map post-processing profiles.
 - `.work/` — ignored local working files, original source backup, build logs, and diagnostics. It is not needed for a normal build.
 
 Edit source files under `content/`. Files under `game/` and the ZIP under `dist/` are build outputs; regenerate them after source changes.
@@ -25,7 +26,11 @@ After every project change, update **both this `AGENTS.md` and `README.md`** so 
 
 ## Build status
 
-The door sound build finished on 2026-12-28 at 13:00 CET with **33 compiled, 0 failed, 1 skipped**. ResourceCompiler wrote and checked `fy_death_pool.vpk` (8,267,246 bytes, MD5 `6b24cb65f68d80f792c787d29a576ec2`). The incremental build took 52.841 seconds. The local server emitted all 32 expected sound events for an open and close cycle across eight doors. Playback and volume still need a client listening test.
+The spawn ladder build finished on 2026-12-28 at 18:01 CET. ResourceCompiler reported **77 compiled, 0 failed, 1 skipped** in 67.242 seconds and checked `fy_death_pool.vpk` (8,449,801 bytes, MD5 `f50ccb0ef8632cceee1af637081c8b44`). The separate script build produced the 6,214-byte `death_pool_bots.vjs_c` with no failures. See [Spawn ladders](#spawn-ladders) for the navigation checks and server tests.
+
+The preceding navigation build finished on 2026-12-28 at 17:38 CET. ResourceCompiler reported **73 compiled, 0 failed, 1 skipped** in 93.454 seconds and checked `fy_death_pool.vpk` (8,448,325 bytes, MD5 `9b23a9908bea2f7ab84e76c7198a8e0e`). The user confirmed the new routes work and reported bots occasionally getting stuck on the ladders near the spawns.
+
+The door sound build finished on 2026-12-28 at 13:00 CET with **33 compiled, 0 failed, 1 skipped**. ResourceCompiler wrote and checked `fy_death_pool.vpk` (8,267,246 bytes, MD5 `6b24cb65f68d80f792c787d29a576ec2`). The incremental build took 52.841 seconds. The local server emitted all 32 expected sound events for an open and close cycle across eight doors. The user confirmed the doors now work correctly.
 
 The spawn height build finished on 2026-12-27 at 23:56 CET. Its VPK (MD5 `98f28190b74b9e444f34a4053e53fff7`) was the base for the door sound update. All 120 individual movement checks passed and no player got stuck in 751 local round-start checks. The user reports that the spawn issue appears resolved.
 
@@ -41,7 +46,7 @@ The map lighting prefab references `lighting/postprocessing/fy_death_pool/fy_dea
 
 ### Build warnings and limitations
 
-- The compiler reported unconnected ladder bottoms for IDs 1–8, 11 and 12, plus unconnected tops on 7 and 8. Only ladders 9 and 10 had links at both ends. All opposing spawn routes were reachable without ladder edges. Bot traversal of every ladder is unverified.
+- The compiler reported unconnected ladder bottoms for IDs 1–8, 11 and 12, plus unconnected tops on 3, 4, 6–11. The four spawn ladders, upper AWP roof and shaft openings are deliberately excluded from bot routes. No ladder has links at both ends. All opposing spawn routes and both routes up to the house work without ladder edges.
 - This weapon pickup map has no buy zones. The dedicated server logged bots spawning outside buy zones and still added them successfully.
 - The map has no `toolslightmapres` volume. Lighting was baked, but the compiler warned that lightmap resolution may be suboptimal.
 - `ExtrudeReplaceHull` warned about mesh 1307 of `unnamed_3_1306` only. The compiled PHYS data contains the full upper pool hull with its original extents. All six primary water hulls match the preceding release.
@@ -62,7 +67,7 @@ The imported door model has no default sound assignments. All eight `prop_door_r
 | `soundopenoverride` | `Door.wood_full_open` | Fully open |
 | `soundcloseoverride` | `Door.wood_full_close` | Fully closed |
 
-Keep all three keys on nodes 907, 910, 911, 918, 919, 920, 964 and 965. The Source 1 reference VMF, shared door model, physics and add-on sound library were left alone. No additional audio files or runtime scripts are required.
+Keep all three keys on nodes 907, 910, 911, 918, 919, 920, 964 and 965. The Source 1 reference VMF, shared door model, physics and add-on sound library were left alone. The door sounds require no additional audio files or scripts.
 
 The local Casual server used a temporary `point_script` with bots as activators. SourceTV replays in `.work/door-sound/` capture a complete open and close cycle on each door. In `control.dem` the old doors moved without generating sound events. In `manual.dem` two `Use` inputs per door produced all 32 events. Explicit `Open` and `Close` inputs in `activation.dem` produced the same result. Check the door state transitions before counting events. A bare `ent_fire` command from the dedicated server console did not move the doors in this VM.
 
@@ -85,11 +90,41 @@ Upper meshes 5 and 6 launch toward the G3SG1 at (−8, −884, 776). Meshes 18 a
 
 The local Casual server used a temporary `point_script` to position bots and record velocity, landing position and HP. The three final series are in `.work/boards/roof480*-console.log` and `.work/boards/release/test-results.csv`. All 46 trials per roof reached the intended surface at 100 HP. All 366 launches had zero upward velocity, including runs with a knife or AWP and starts 12 units off center near the tip. In two additional trials without sustained movement, the bots stopped 0.3–0.4 units before entering the side triggers. Both worked with a running approach. These tests do not cover player-initiated jumps or steering in flight.
 
-The release was rebuilt from the prior bot VPK without the probe. All four trigger models matched the instrumented build byte for byte. The trigger key values matched after ignoring the compiler's entity numbering. The temporary server copies and probe were removed and the prior console log restored. No script is needed in the release.
+The diving board release was rebuilt from the prior bot VPK without the probe. All four trigger models matched the instrumented build byte for byte. The trigger key values matched after ignoring the compiler's entity numbering. The temporary server copies and probe were removed and the prior console log restored. Diving board propulsion still uses only the native triggers.
+
+### Bot routes
+
+The user wants bots to avoid the pool, both side shafts and all 16 boards. The intended top floor is the hall with the small house at Z = 904. Keep the AWP roof at Z = 1104 off the mesh and leave its short ladders as they are for players.
+
+The navigation prefab contains 15 walkable seeds, 44 `func_nav_markup` volumes and one `point_script`. Nodes 14–16 seed both upper landings and the house. The 29 `NONAV` boxes remove the spawn ladders, pool perimeter, open shaft edges, launch approaches, exposed bridge edges, stair rails and roof from pathfinding. The 5 `AVOID` and 10 `SPLIT` regions mark alternate routes and subdivide the upper hall and stair runs. Preserve the dry ramps across the side shafts. The environment and gameplay prefabs are unchanged.
+
+`death_pool_bots.js` checks both the bot controller and the pawn's current controller to skip humans and bot takeovers. It limits movement toward exposed edges because a bot strafing during combat can leave the mesh. It can guide one moving bot per stairwell per round from the lower approach to the upper hall near the house. The west route is the east route rotated 180° around (0, 256). Guidance stops on attack input, damage, takeover, a blocked route or timeout. All changes use horizontal velocity. The script leaves position, aim, vertical velocity, team rules and bot quota to the engine. Keep the script coordinates and markup in sync when changing geometry.
+
+The checks in `.work/ladders/release/routes.log` cover reciprocal routes from all 40 starts to the house through each staircase separately. They found no navigation polygons intersecting the four ladder approaches, main pool margin, four open sections of the shafts or 16 trigger boxes expanded for a standing player. The highest NAV vertex is at Z = 950. The independent graph check in `release/reachability.log` found 800/800 opposing start paths without ladder links.
+
+#### Spawn ladders
+
+The four poolside ladders by the spawns are environment nodes 250–253 and NAV ladders 7–10. In the previous build only the CT pair (9 and 10) had links at both ends. In `.work/nav2/casual-console.log`, bots on both CT ladders stopped at (±304, 1213, 120) for up to 9.63 seconds at a time. This is the height at which the standing hull meets the underside of the landing. The longest continuous stay in the immediate ladder area was 16.62 seconds.
+
+In the navigation prefab, nodes 97, 99, 101 and 103 each use one `NONAV` box centered at X = ±304, Y = −723 or 1235 and Z = 149. Half extents are (64, 62, 111). A smaller test box with half extents (40, 41, 111) still let CS2 connect ladder 10 across the gap. Check both the polygon overlap and the ladder links after regenerating NAV. Ladders 7 and 8 have no links. Ladders 9 and 10 each retain one bottom link and no top link.
+
+The bot script also limits horizontal movement into the ladder mounts from the deck or landing during combat. Its smaller rectangles use the same centers with 40 units on either side along X and 34 along Y. It leaves human controls and the physical ladder brushes alone. In `.work/ladders/old-console.log` and `direct-console.log`, a diagnostic drove bots at all four ladders from seven directions and heights at two speeds. The old bots reached the contact region in all 56 runs. The new bots stayed at least 15 units outside the ladder bounds expanded by the pawn radius in all 56 runs. This test applied velocity with normal bot movement paused, so it measured clearance only.
+
+In `.work/ladders/casual-console.log`, rounds 2–6 after warmup recorded 86 bot starts with up to 19 bots and a 58-second cap per round. No bot touched a spawn ladder, entered water, touched a launch trigger or visited the AWP roof. Both stairs saw use. Bots reached the house seven times and entered three times. See `release/observations.log` and `release/stats.log`. Within 63 units along X and 57 along Y of each ladder center, the longest sampled standstill was 1.75 seconds. The previous five-round test recorded 11 stops longer than two seconds in those regions. These are separate matches, and brief stops can be normal in combat.
+
+The repeat test in `edges-console.log` covered all 16 boards and 12 exposed edges twice. All 56 runs stayed dry and clear of the launch triggers. The instrumented build adds only a temporary probe entity to the 368 release entities, ignoring compiler numbering. The NAV and compiled models match the release by SHA-256. The release without the probe loaded in local Casual with five bots per side (`shipping-console.log`). The temporary server copies were removed and the prior console log restored. A live client check of human ladder use during a bot takeover remains open.
+
+#### Earlier navigation tests
+
+On the original bot mesh, 13 of 82 bot starts after warmup ended up in water at least once. One bot still fell off the bridge with only the navigation edits. In five Casual rounds with the release NAV and bot script, 86 bot starts yielded nine arrivals near the upper house, including three entries through the doorway. Bots used both stairs. No water entries, board trigger contacts or AWP roof visits were recorded. These are observations from two separate local matches with different bot counts and round durations. The final test used up to 19 bots and capped each round at 58 seconds. See `.work/nav2/casual-console.log` and `.work/nav2/release/observations.log` for rounds 2–6 after warmup.
+
+The separate `pressureFinal-console.log` test drove bots at all 16 board approaches and 12 exposed edges twice. All 56 runs stayed dry and clear of the launch triggers. Both tests used the same instrumented map with a separate probe script. Its NAV, bot script and all compiled models match the release byte for byte. Keep `spawn_probe_tmp` and other diagnostics out of both add-on trees. The shipped map has only the `death_pool_bots` script. It loaded in local Casual with five bots per side. The temporary server copies were removed and the prior console log restored. A human takeover still needs a client check.
+
+The headless server logged the same three lightmap texture warnings as the baseline. All four baked lightmap textures match the previous release by SHA-256.
 
 ### Casual bots and spawn positions
 
-The navigation prefab was empty. The old 834-byte `maps/fy_death_pool.nav` had zero areas. A local Casual server stayed at zero bots on that build. The new prefab contains 12 `point_nav_walkable` entities, eight on the two spawn levels at each end of the map and four on the pool deck. The VPK now contains an analyzed version 36.1 NAV file with 1,787 areas for one hull (336,617 bytes). It is embedded in the map VPK.
+The original 834-byte NAV had zero areas. The first bot release added 12 `point_nav_walkable` entities and 1,787 areas. The current prefab keeps all 12 and adds three on the upper floor. The analyzed version 36.1 NAV embedded in the current VPK has 1,822 areas for one hull (332,465 bytes).
 
 The eight extra starts originally shared the position of T spawn 100, including four CT starts. Gameplay nodes 142–145 use X = ±224, Y = -896 with yaw 90°. Nodes 146–149 use X = ±224, Y = 1408 with yaw 270°. The corresponding VMF entities are 100317–100324. The 32 original starts retain their XY positions, facing directions and team assignments. There are 20 distinct starts per side, ten on each spawn floor.
 
@@ -131,12 +166,12 @@ The log under `.work/bots/verify/console.txt` shows `gamemode_casual.cfg` and fi
 
 The Workshop Tools launcher's **Launch Tools** button crashes before the Asset Browser opens. The latest CS2 minidump (`game/bin/win64/cs2_2026_1227_194541_0_accessviolation.mdmp`) reports exception `0xC0000005` with the faulting address in Windows `d3d10warp.dll`. Treat this as a VM graphics failure, not a map-specific failure.
 
-A portable CS2 Workshop Manager CLI v1.5.0 is installed outside the repository at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. It talks to the running Steam client and does not need the CS2 renderer. Steam must be running and logged into the intended publishing account. `contents --addon death_pool_port` reports 92 files / 18.12 MB. Temporary `_vrad3` outputs are excluded.
+A portable CS2 Workshop Manager CLI v1.5.0 is installed outside the repository at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. It talks to the running Steam client and does not need the CS2 renderer. Steam must be running and logged into the intended publishing account. The current Workshop payload contains 93 files. Temporary `_vrad3` outputs are excluded.
 
-The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Public**. The user explicitly requested keeping it Public. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00, the water update at 22:46, the bot update at 23:12 and the diving board update at 23:42. On 2026-12-28 Steam confirmed the spawn fix at 12:45 CET and the door sound fix at 13:08 CET under manifest `36274754187043486`. The CLI `list` command confirmed Public visibility and 18.13 MB. Use the existing ID, include `--visibility public` and verify with `list` after uploading.
+The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Public**. The user explicitly requested keeping it Public. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00, the water update at 22:46, the bot update at 23:12 and the diving board update at 23:42. On 2026-12-28 Steam confirmed the spawn fix at 12:45 CET and the door sound fix at 13:08 CET under manifest `36274754187043486`. Steam confirmed the navigation update at 17:48:55 CET under manifest `794116224408542960`. Steam confirmed the spawn ladder update at 18:08:16 CET under manifest `142196308109699070`. The CLI `list` command confirmed Public visibility and 18.31 MB. Use the existing ID, include `--visibility public` and verify with `list` after uploading.
 
 ```powershell
-& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Restore wood door movement, opening and closing sounds on all eight doors.'
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Keep bots clear of the four poolside ladders by the team spawns. Players can still climb them as before.'
 ```
 
 ### Map build
@@ -150,9 +185,17 @@ $map = "$cs\content\csgo_addons\death_pool_port\maps\fy_death_pool.vmap"
 if ($LASTEXITCODE -ne 0) { throw 'Map build failed' }
 ```
 
-Compare VPK entries before and after the incremental build. The door sound update changed only `maps/fy_death_pool.vmap_c` and `maps/fy_death_pool/entities/default_ents.vents_c`. The decoded entity data differs in exactly 24 sound fields. All 93 other entries retained their SHA-256 hashes, including the NAV and diving board models. See `.work/door-sound/release/` for the current dump and hashes. The preceding `.work/spawns/release/reachability.log` records 800 directed paths between opposing starts without ladders.
+Compare VPK entries before and after the incremental build. The door sound update changed only `maps/fy_death_pool.vmap_c` and `maps/fy_death_pool/entities/default_ents.vents_c`. The decoded entity data differs in exactly 24 sound fields. All 93 other entries retained their SHA-256 hashes, including the NAV and diving board models. See `.work/door-sound/release/` for the previous dump and hashes. The preceding `.work/spawns/release/reachability.log` records 800 directed paths between opposing starts without ladders.
 
-For navigation changes, sync the navigation and gameplay prefabs and add `-nav` alongside `-entities -vpkincr`. The earlier bot release used those flags on the confirmed water build. Verify the NAV area count after compiling. The earlier empty NAV also compiled successfully.
+For the current navigation build, sync all six prefabs and the bot script to Steam. Compile the script separately and add `-nav` alongside `-entities -vpkincr` in the map command above. With the same Mesa environment and `$cs` as above, use the following command for script-only changes.
+
+```powershell
+$scriptFile = "$cs\content\csgo_addons\death_pool_port\maps\scripts\death_pool_bots.js"
+& "$cs\game\bin\win64\resourcecompiler.exe" -vulkan -threads 3 -fshallow -i $scriptFile -game "$cs\game\csgo" -nop4 -noassert
+if ($LASTEXITCODE -ne 0) { throw 'Bot script build failed' }
+```
+
+Copy `maps/scripts/death_pool_bots.vjs_c` from the Steam runtime to the repository runtime after compiling. The spawn ladder build used the previous navigation VPK as its base. It changed only the NAV, map metadata and default entities among the 135 previous entries and added four markup models. All 132 other entries kept their hashes, including world physics, lighting, visibility and the diving board models. All 364 previous entity records retained their key values after ignoring compiler numbering. See `.work/ladders/release/files.csv` and `delta.csv`. Check the graph as well as the area count. A trial mesh connected the house to every spawn through only one staircase.
 
 For a clean build or changes to geometry, physics, baked lighting or visibility, build `content/.../maps/fy_death_pool.vmap` with the game root at `game/csgo`. The last full map build used these main options.
 
@@ -204,7 +247,15 @@ Copy the resulting `game/csgo_addons/death_pool_port/models/props_downtown/door_
 
 ### Package verification
 
-Only the inner map VPK changed in the door sound release. All 92 file paths, sizes and SHA-256 hashes matched across the packed Workshop payload, Steam add-on, repository runtime and ZIP after upload. The ZIP is 13,816,907 bytes. For the Linux download check in README, hash `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` (19,002,146 bytes, SHA-256 `dfd305c1cb5c37151c568b3f463b92c9d97a64ca8a115cb6cf495569e0febd99`). Refresh that hash and the Steam manifest ID after each upload.
+The spawn ladder update changed the inner map VPK and the bot script. All 93 paths, sizes and SHA-256 hashes matched across the packed Workshop payload, Steam add-on, repository runtime and ZIP. The ZIP is 13,819,791 bytes. The Workshop data file `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` is 19,190,915 bytes, SHA-256 `2491e7037396090f6421571a9b420413c4fd4738ebfbdf18e27ca3ad750b6bfa`. Refresh the file hash and Steam manifest ID after each upload.
+
+At 18:09 CET the Steam subscription in this VM still had the previous navigation release. Between 18:11 and 18:13 three fresh anonymous SteamCMD downloads by item ID returned the earlier door sound release. The public Steam API `ISteamRemoteStorage/GetPublishedFileDetails/v1` reported `hcontent_file = 142196308109699070`. At 18:12 an anonymous download of that exact manifest matched both packed VPKs and `publish_data.txt` byte for byte. All 93 extracted entries matched the runtime. See `.work/ladders/release/steam-public.json` and `downloaded-files.csv`. The VM's subscription files were left under Steam's control.
+
+SteamCMD was installed via Scoop (`extras/steamcmd`) for this optional check. Use the current published manifest for future releases. The command below downloaded the ladder release to SteamCMD's `steamapps/content/app_730/depot_730/` directory, separate from the Steam desktop subscription.
+
+```powershell
+steamcmd +login anonymous +download_depot 730 730 142196308109699070 +quit
+```
 
 ## Test on another PC
 
@@ -212,6 +263,6 @@ Extract `dist/death_pool_port-runtime.zip` into the CS2 `game/csgo_addons/` dire
 
 The local ZIP launch path remains unresolved. On the Linux test PC, `map fy_death_pool` returned `invalid map name`; `map_workshop death_pool_port fy_death_pool` then reported that the map was not installed. Do not claim that the local ZIP method works yet.
 
-For the confirmed launch path, subscribe to item `3864593697`, wait for Steam to finish downloading and start it from Workshop Maps or use `map_workshop 3864593697 fy_death_pool`. Check the installed version using README. In a local Casual match, join a team and check both automatic filling and the manual `bot_add_ct` and `bot_add_t` commands. Across several rounds, check both spawn floors for players suspended under lights or trapped in ceilings after freeze time. Watch for stuck bots on ladders. Check the pool, diving boards and doors for regressions.
+For the confirmed launch path, subscribe to item `3864593697`, wait for Steam to finish downloading and start it from Workshop Maps or use `map_workshop 3864593697 fy_death_pool`. Check the installed version using README. In a local Casual match, join a team and check both automatic filling and the manual `bot_add_ct` and `bot_add_t` commands. Across several rounds, check both spawn floors for players suspended under lights or trapped in ceilings after freeze time. Watch both stairways, the house, the pool edges, the narrow bridges and the diving board approaches. Check that bots bypass both pairs of spawn ladders. Try climbing, swimming and using a board both as a player and while controlling a bot. Check the pool, diving boards and doors for regressions.
 
 The ZIP uses standard `/` separators and contains the map VPK. Add `-condebug` to Steam Launch Options to save diagnostics; the log is at `<CS2>/game/csgo/console.log`.
