@@ -1,0 +1,17 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+    _class = "CPostProcessData"
+    m_layers =
+    [
+        {
+            _class = "CCurvesColorCorrectionLayer"
+            m_name = "Pool - cool shadows and attenuate red"
+            m_nOpacityPercent = 100
+            m_bVisible = true
+            m_pLayerMask = null
+            m_curvePointsR = [ [ 0, 3 ], [ 64, 34 ], [ 128, 67 ], [ 192, 112 ], [ 255, 183 ] ]
+            m_curvePointsG = [ [ 0, 22 ], [ 64, 76 ], [ 128, 132 ], [ 192, 187 ], [ 255, 231 ] ]
+            m_curvePointsB = [ [ 0, 34 ], [ 64, 94 ], [ 128, 153 ], [ 192, 206 ], [ 255, 249 ] ]
+        },
+    ]
+}

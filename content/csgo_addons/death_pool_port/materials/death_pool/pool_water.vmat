@@ -1,0 +1,68 @@
+Layer0
+{
+    shader "csgo_water_fancy.vfx"
+
+    F_RENDER_BACKFACES "1"
+    F_REFRACTION "1"
+    F_REFLECTION_TYPE "0"
+    F_INTERACTION_EFFECTS "1"
+    F_CAUSTICS "1"
+
+    // The full basin is 532 units deep. Use a gradual, pale turquoise falloff.
+    g_flWaterMaxDepth "532.0"
+    g_vWaterFogColor "[0.295 0.675 0.745 1.0]"
+    g_flWaterFogStrength "0.31"
+    g_flWaterFogShadowStrength "0.0"
+    g_vWaterDecayColor "[0.50 0.89 0.96 1.0]"
+    g_flWaterDecayStrength "0.38"
+    g_flUnderwaterDarkening "0.18"
+    g_flRefractChromaticSeparation "0.03"
+    g_flRefractionLimit "0.10"
+    g_flWaterPlaneOffset "0.65"
+    g_flSkyBoxFadeRange "0.05"
+    g_vSimpleSkyReflectionColor "[0.45 0.57 0.61 1.0]"
+    g_vMapUVMin "[-1024.0 -768.0]"
+    g_vMapUVMax "[1024.0 1280.0]"
+
+    // Small ripples and soft highlights for an indoor pool.
+    g_flReflectance "0.035"
+    g_flEnvironmentMapBrightness "0.18"
+    g_flLowEndCubeMapIntensity "0.0"
+    g_flSpecularPower "170.0"
+    g_flSpecularNormalMultiple "1.2"
+    g_flSpecularBloomBoostStrength "1.0"
+    TextureWavesNormal "materials/death_pool/ripple_normal.tga"
+    TextureWavesHeight "materials/death_pool/ripple_height.tga"
+    g_vWaveScale "[10.0 10.0]"
+    g_flWavesNormalStrength "0.72"
+    g_flWavesNormalJitter "0.08"
+    g_flWavesHeightOffset "0.55"
+    g_flWavesSpeed "0.28"
+    g_flWavesSharpness "0.18"
+    g_flLowFreqWeight "0.17"
+    g_flMedFreqWeight "0.25"
+    g_flHighFreqWeight "0.12"
+    g_nWaveIterations "3"
+    g_flWaterEffectsRippleStrength "0.5"
+    g_flWaterEffectFoamStrength "0.28"
+    g_flWaterEffectSiltStrength "0.0"
+    g_flWaterEffectCausticStrength "0.42"
+    g_flDebrisMin "0.0"
+    g_flDebrisMax "0.0"
+    g_flFoamMin "0.0"
+    g_flFoamMax "0.0"
+    g_flCausticDepthFallOffDistance "540.0"
+    g_flCausticDistortion "0.4"
+    g_flCausticsStrength "7.0"
+    g_vCausticsTint "[0.69 0.91 0.95 1.0]"
+
+    SystemAttributes
+    {
+        "mapbuilder.water" "1"
+        "mapbuilder.nonsolid" "1"
+    }
+    Attributes
+    {
+        "PhysicsSurfaceProperties" "water"
+    }
+}
