@@ -59492,7 +59492,7 @@ entity
 entity
 {
 	"id" "59711"
-	"origin" "-176 1488 232"
+	"origin" "-176 1488 209"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_counterterrorist"
@@ -59500,7 +59500,7 @@ entity
 entity
 {
 	"id" "59713"
-	"origin" "-176 1328 232"
+	"origin" "-176 1328 209"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_counterterrorist"
@@ -59508,7 +59508,7 @@ entity
 entity
 {
 	"id" "59743"
-	"origin" "272 1488 232"
+	"origin" "272 1488 209"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_counterterrorist"
@@ -59516,7 +59516,7 @@ entity
 entity
 {
 	"id" "59745"
-	"origin" "272 1328 232"
+	"origin" "272 1328 209"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_counterterrorist"
@@ -59524,7 +59524,7 @@ entity
 entity
 {
 	"id" "59747"
-	"origin" "176 1328 232"
+	"origin" "176 1328 209"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_counterterrorist"
@@ -59532,7 +59532,7 @@ entity
 entity
 {
 	"id" "59749"
-	"origin" "176 1488 232"
+	"origin" "176 1488 209"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_counterterrorist"
@@ -59995,7 +59995,7 @@ entity
 entity
 {
 	"id" "60810"
-	"origin" "176 1328 84"
+	"origin" "176 1328 65"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_counterterrorist"
@@ -60003,7 +60003,7 @@ entity
 entity
 {
 	"id" "60812"
-	"origin" "272 1328 84"
+	"origin" "272 1328 65"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_counterterrorist"
@@ -60011,7 +60011,7 @@ entity
 entity
 {
 	"id" "60814"
-	"origin" "272 1488 84"
+	"origin" "272 1488 65"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_counterterrorist"
@@ -60019,7 +60019,7 @@ entity
 entity
 {
 	"id" "60816"
-	"origin" "176 1488 84"
+	"origin" "176 1488 65"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_counterterrorist"
@@ -60027,7 +60027,7 @@ entity
 entity
 {
 	"id" "60818"
-	"origin" "-176 1328 84"
+	"origin" "-176 1328 65"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_counterterrorist"
@@ -60035,7 +60035,7 @@ entity
 entity
 {
 	"id" "60820"
-	"origin" "-272 1328 84"
+	"origin" "-272 1328 65"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_counterterrorist"
@@ -60043,7 +60043,7 @@ entity
 entity
 {
 	"id" "60822"
-	"origin" "-272 1488 84"
+	"origin" "-272 1488 65"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_counterterrorist"
@@ -60051,7 +60051,7 @@ entity
 entity
 {
 	"id" "60824"
-	"origin" "-176 1488 84"
+	"origin" "-176 1488 65"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_counterterrorist"
@@ -60059,7 +60059,7 @@ entity
 entity
 {
 	"id" "60867"
-	"origin" "272 -816 232"
+	"origin" "272 -816 209"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_terrorist"
@@ -60067,7 +60067,7 @@ entity
 entity
 {
 	"id" "60869"
-	"origin" "176 -976 232"
+	"origin" "176 -976 209"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_terrorist"
@@ -60075,7 +60075,7 @@ entity
 entity
 {
 	"id" "60871"
-	"origin" "272 -976 232"
+	"origin" "272 -976 209"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_terrorist"
@@ -60083,7 +60083,7 @@ entity
 entity
 {
 	"id" "60873"
-	"origin" "176 -816 232"
+	"origin" "176 -816 209"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_terrorist"
@@ -60091,7 +60091,7 @@ entity
 entity
 {
 	"id" "60875"
-	"origin" "-176 -816 232"
+	"origin" "-176 -816 209"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_terrorist"
@@ -60099,7 +60099,7 @@ entity
 entity
 {
 	"id" "60877"
-	"origin" "-272 -816 232"
+	"origin" "-272 -816 209"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_terrorist"
@@ -60107,7 +60107,7 @@ entity
 entity
 {
 	"id" "60879"
-	"origin" "-272 -976 232"
+	"origin" "-272 -976 209"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_terrorist"
@@ -60115,7 +60115,7 @@ entity
 entity
 {
 	"id" "60881"
-	"origin" "-176 -976 232"
+	"origin" "-176 -976 209"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_terrorist"
@@ -60123,7 +60123,7 @@ entity
 entity
 {
 	"id" "60883"
-	"origin" "-176 -816 84"
+	"origin" "-176 -816 65"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_terrorist"
@@ -60131,7 +60131,7 @@ entity
 entity
 {
 	"id" "60885"
-	"origin" "-272 -816 84"
+	"origin" "-272 -816 65"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_terrorist"
@@ -60139,7 +60139,7 @@ entity
 entity
 {
 	"id" "60887"
-	"origin" "-272 -976 84"
+	"origin" "-272 -976 65"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_terrorist"
@@ -60147,7 +60147,7 @@ entity
 entity
 {
 	"id" "60889"
-	"origin" "-176 -976 84"
+	"origin" "-176 -976 65"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_terrorist"
@@ -60155,7 +60155,7 @@ entity
 entity
 {
 	"id" "60891"
-	"origin" "176 -976 84"
+	"origin" "176 -976 65"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_terrorist"
@@ -60163,7 +60163,7 @@ entity
 entity
 {
 	"id" "60893"
-	"origin" "272 -976 84"
+	"origin" "272 -976 65"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_terrorist"
@@ -60171,7 +60171,7 @@ entity
 entity
 {
 	"id" "60895"
-	"origin" "272 -816 84"
+	"origin" "272 -816 65"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_terrorist"
@@ -60179,7 +60179,7 @@ entity
 entity
 {
 	"id" "60897"
-	"origin" "176 -816 84"
+	"origin" "176 -816 65"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_terrorist"
@@ -62898,7 +62898,7 @@ entity
 entity
 {
 	"id" "5726"
-	"origin" "-272 1328 232"
+	"origin" "-272 1328 209"
 	"enabled" "1"
 	"angles" "0 90 0"
 	"classname" "info_player_counterterrorist"
@@ -62906,7 +62906,7 @@ entity
 entity
 {
 	"id" "5735"
-	"origin" "-272 1488 232"
+	"origin" "-272 1488 209"
 	"enabled" "1"
 	"angles" "0 270 0"
 	"classname" "info_player_counterterrorist"
@@ -69646,56 +69646,56 @@ entity
 	"id" "100317"
 	"classname" "info_player_terrorist"
 	"angles" "0 90 0"
-	"origin" "-224 -896 84"
+	"origin" "-224 -896 65"
 }
 entity
 {
 	"id" "100318"
 	"classname" "info_player_terrorist"
 	"angles" "0 90 0"
-	"origin" "224 -896 84"
+	"origin" "224 -896 65"
 }
 entity
 {
 	"id" "100319"
 	"classname" "info_player_terrorist"
 	"angles" "0 90 0"
-	"origin" "-224 -896 232"
+	"origin" "-224 -896 209"
 }
 entity
 {
 	"id" "100320"
 	"classname" "info_player_terrorist"
 	"angles" "0 90 0"
-	"origin" "224 -896 232"
+	"origin" "224 -896 209"
 }
 entity
 {
 	"id" "100321"
 	"classname" "info_player_counterterrorist"
 	"angles" "0 270 0"
-	"origin" "-224 1408 84"
+	"origin" "-224 1408 65"
 }
 entity
 {
 	"id" "100322"
 	"classname" "info_player_counterterrorist"
 	"angles" "0 270 0"
-	"origin" "224 1408 84"
+	"origin" "224 1408 65"
 }
 entity
 {
 	"id" "100323"
 	"classname" "info_player_counterterrorist"
 	"angles" "0 270 0"
-	"origin" "-224 1408 232"
+	"origin" "-224 1408 209"
 }
 entity
 {
 	"id" "100324"
 	"classname" "info_player_counterterrorist"
 	"angles" "0 270 0"
-	"origin" "224 1408 232"
+	"origin" "224 1408 209"
 }
 cameras
 {

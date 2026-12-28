@@ -24,7 +24,9 @@ After every project change, update **both this `AGENTS.md` and `README.md`** so 
 
 ## Build status
 
-The diving board build finished on 2026-12-27 at 23:40 CET with **33 compiled, 0 failed, 1 skipped**. ResourceCompiler wrote and checked `fy_death_pool.vpk` (8,267,128 bytes, MD5 `63c475fe5c490b9c0fb62610590e6aa9`). The incremental build took 10.403 seconds. The four highest boards reached the intended roofs in all 92 local bot trials. The Workshop version still needs a human playtest.
+The spawn height build finished on 2026-12-27 at 23:56 CET with **33 compiled, 0 failed, 1 skipped**. ResourceCompiler wrote and checked `fy_death_pool.vpk` (8,267,128 bytes, MD5 `98f28190b74b9e444f34a4053e53fff7`). The incremental build took 9.264 seconds. All 120 individual movement checks passed and no player got stuck in 751 local round-start checks. The Workshop spawn fix still needs a human playtest.
+
+The diving board build finished on 2026-12-27 at 23:40 CET. Its VPK (MD5 `63c475fe5c490b9c0fb62610590e6aa9`) was the base for the spawn fix. The user confirmed the diving boards work in game.
 
 The preceding bot update finished at 23:05 CET. Its 8,267,107-byte VPK (MD5 `270754b2c97c8b91c02a4f268239fb51`) was the base for the board update. A local dedicated server running Casual accepted automatic and manual bot additions.
 
@@ -51,7 +53,7 @@ The original BSP was decompiled into 981 brushes and 505 entities. The VMF inclu
 
 The user wants the four highest boards to reach the middle-level roofs with the G3SG1 and SCAR-20. Use the same push settings on all 16 boards. Keep normal gravity and fall damage. The old pitch of −80° and speed of 2000 launched players almost vertically. A single horizontal impulse on the ground lost speed before the edge.
 
-The gameplay prefab now uses `pushdir = 0 <yaw> 0`, `speed = 480`, `triggeronstarttouch = 0` and the existing `spawnflags = 64`. The trigger pushes during contact. Each 40 × 32 × 8 unit pad moved 10 units along its board so contact continues just past the edge. The speed key is the push setting. Measured flight speed depends on contact time and movement. The board models, weapon positions and spawn points are unchanged. The reference VMF mirrors the direction, speed and brush positions.
+The gameplay prefab now uses `pushdir = 0 <yaw> 0`, `speed = 480`, `triggeronstarttouch = 0` and the existing `spawnflags = 64`. The trigger pushes during contact. Each 40 × 32 × 8 unit pad moved 10 units along its board so contact continues just past the edge. The speed key is the push setting. Measured flight speed depends on contact time and movement. The board models and weapon positions are unchanged. The reference VMF mirrors the direction, speed and brush positions.
 
 | Gameplay node | Reference VMF entity | Yaw | Child meshes | Shift |
 | --- | --- | --- | --- | --- |
@@ -70,7 +72,13 @@ The release was rebuilt from the prior bot VPK without the probe. All four trigg
 
 The navigation prefab was empty. The old 834-byte `maps/fy_death_pool.nav` had zero areas. A local Casual server stayed at zero bots on that build. The new prefab contains 12 `point_nav_walkable` entities, eight on the two spawn levels at each end of the map and four on the pool deck. The VPK now contains an analyzed version 36.1 NAV file with 1,787 areas for one hull (336,617 bytes). It is embedded in the map VPK.
 
-The eight extra starts originally shared the position of T spawn 100, including four CT starts. Gameplay nodes 142–145 now use X = ±224, Y = -896, Z = 84 or 232 with yaw 90°. Nodes 146–149 use X = ±224, Y = 1408, Z = 84 or 232 with yaw 270°. The reference VMF mirrors these changes on entities 100317–100324. Keep the 32 original starts intact. There are now 20 distinct starts per side.
+The eight extra starts originally shared the position of T spawn 100, including four CT starts. Gameplay nodes 142–145 use X = ±224, Y = -896 with yaw 90°. Nodes 146–149 use X = ±224, Y = 1408 with yaw 270°. The corresponding VMF entities are 100317–100324. The 32 original starts retain their XY positions, facing directions and team assignments. There are 20 distinct starts per side, ten on each spawn floor.
+
+All 40 starts in the gameplay prefab and reference VMF now sit one unit above the measured floor. Lower-floor Z changed from 84 to 65 over a floor at 64. Upper-floor Z changed from 232 to 209 over a floor at 208. The empty positions had enough room, but when a spawn was occupied during a round reset, CS2 could raise a player by 32.2 units above the authored origin. The old positions then put the standing hull into the upper ceiling or a low fixture. The new positions leave at least 13 units of headroom even at that offset.
+
+The local Casual test in `.work/spawns/` used a temporary `point_script` to move bots onto selected starts before round changes. Compare `old-crowd-console.log` and `fixed-crowd-console.log`. In 40 rounds per build, the previous version had 65 stuck players in 751 checks (49 upstairs, 16 downstairs). The fixed version had zero in 751. These counts come from a deliberate stress test.
+
+The separate `old-movement-console.log` and `fixed-movement-console.log` cover all 40 points at the authored height and with offsets of +16.1 and +32.2. At +32.2 the old map trapped players at 24 points. All 120 updated cases settled on the floor, stood upright and moved forward. The release was rebuilt without the probe. Its 40 spawn records match the test build apart from compiler numbering. The local server, temporary copies and test script were removed from the game paths and the previous console log restored.
 
 The diagnostic in `.work/bots/check/` reads the NAV with ValveResourceFormat 21.2.7894. `.work/bots/built/no-ladder-reachability.log` records 40 starts over 29 navigation areas and 800/800 directed paths from each team's starts to the opposite team's starts, excluding all ladder edges. This checks graph connectivity. It does not simulate bot decisions.
 
@@ -106,15 +114,15 @@ The Workshop Tools launcher's **Launch Tools** button crashes before the Asset B
 
 A portable CS2 Workshop Manager CLI v1.5.0 is installed outside the repository at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. It talks to the running Steam client and does not need the CS2 renderer. Steam must be running and logged into the intended publishing account. `contents --addon death_pool_port` reports 92 files / 18.12 MB. Temporary `_vrad3` outputs are excluded.
 
-The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Public**. The user explicitly requested keeping it Public. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00, the water update at 22:46, the bot update at 23:12 and the diving board update at 23:42. Steam logged a successful upload of manifest `9223173996179718210`. The CLI `list` command confirmed Public visibility and 18.13 MB. Use the existing ID, include `--visibility public` and verify with `list` after uploading.
+The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Public**. The user explicitly requested keeping it Public. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00, the water update at 22:46, the bot update at 23:12 and the diving board update at 23:42. Steam confirmed the spawn fix on 2026-12-28 at 12:45 CET under manifest `3524866015632955317`. The CLI `list` command confirmed Public visibility and 18.13 MB. Use the existing ID, include `--visibility public` and verify with `list` after uploading.
 
 ```powershell
-& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Launch players forward from all 16 diving boards. The four highest boards now reach the G3SG1 and SCAR-20 rooftops.'
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Lower all 40 team spawns to prevent players and bots getting stuck in ceilings or lights at round start.'
 ```
 
 ### Map build
 
-For an incremental entity build, back up the full working VPK first. Copy the edited gameplay prefab into the matching Steam add-on path. Leave the last full working VPK in the Steam runtime and set the process-local Mesa variables shown in the door section. The diving board build used these options.
+For an incremental entity build, back up the full working VPK first. Copy the edited gameplay prefab into the matching Steam add-on path. Leave the last full working VPK in the Steam runtime and set the process-local Mesa variables shown in the door section. The diving board and spawn height builds used these options.
 
 ```powershell
 $cs = 'C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive'
@@ -123,7 +131,7 @@ $map = "$cs\content\csgo_addons\death_pool_port\maps\fy_death_pool.vmap"
 if ($LASTEXITCODE -ne 0) { throw 'Map build failed' }
 ```
 
-Compare VPK entries before and after the incremental build. The diving board update changed only `maps/fy_death_pool.vmap_c`, `maps/fy_death_pool/entities/default_ents.vents_c` and the two compound trigger models `unnamed_2_4.vmdl_c` and `unnamed_2_12.vmdl_c` in the same entities directory. The side triggers moved via their entity origins. The other 91 entries retained their SHA-256 hashes, including the NAV. Local resource dumps and file hashes are in `.work/boards/release/`.
+Compare VPK entries before and after the incremental build. The spawn fix changed only `maps/fy_death_pool.vmap_c` and `maps/fy_death_pool/entities/default_ents.vents_c`. Only the 40 spawn Z coordinates changed in the decoded entity data. All 93 other entries retained their SHA-256 hashes, including the NAV and diving board models. See `.work/spawns/release/` for the dumps, file hashes, spawn list and `reachability.log`. All 800 directed routes between opposing starts still pass without ladders.
 
 For navigation changes, sync the navigation and gameplay prefabs and add `-nav` alongside `-entities -vpkincr`. The earlier bot release used those flags on the confirmed water build. Verify the NAV area count after compiling. The earlier empty NAV also compiled successfully.
 
@@ -177,7 +185,7 @@ Copy the resulting `game/csgo_addons/death_pool_port/models/props_downtown/door_
 
 ### Package verification
 
-Only the inner map VPK changed in the diving board release. All 92 file paths, sizes and SHA-256 hashes matched across the packed Workshop payload, Steam add-on, repository runtime and ZIP after upload. The ZIP is 13,816,796 bytes. For the Linux download check in README, hash `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` (19,002,028 bytes, SHA-256 `e64cf8b4b4f0b8274ce1970bf5b86f2a2ca9ee95a11ba287b59c99ef1e170715`). Refresh that hash and the Steam manifest ID after each upload.
+Only the inner map VPK changed in the spawn release. All 92 file paths, sizes and SHA-256 hashes matched across the packed Workshop payload, Steam add-on, repository runtime and ZIP after upload. The ZIP is 13,816,798 bytes. For the Linux download check in README, hash `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` (19,002,028 bytes, SHA-256 `14a093547eb78274440c89671939330ccdfb74e6fac96fb34a9336384fa8a423`). The previous Workshop chunk has the same size. Refresh that hash and the Steam manifest ID after each upload.
 
 ## Test on another PC
 
@@ -185,6 +193,6 @@ Extract `dist/death_pool_port-runtime.zip` into the CS2 `game/csgo_addons/` dire
 
 The local ZIP launch path remains unresolved. On the Linux test PC, `map fy_death_pool` returned `invalid map name`; `map_workshop death_pool_port fy_death_pool` then reported that the map was not installed. Do not claim that the local ZIP method works yet.
 
-For the confirmed launch path, subscribe to item `3864593697`, wait for Steam to finish downloading and start it from Workshop Maps or use `map_workshop 3864593697 fy_death_pool`. Check the installed version using README. In a local Casual match, join a team and check both automatic filling and the manual `bot_add_ct` and `bot_add_t` commands. Watch for stuck bots on ladders and any incorrect spawn positions. Check the pool and doors for regressions.
+For the confirmed launch path, subscribe to item `3864593697`, wait for Steam to finish downloading and start it from Workshop Maps or use `map_workshop 3864593697 fy_death_pool`. Check the installed version using README. In a local Casual match, join a team and check both automatic filling and the manual `bot_add_ct` and `bot_add_t` commands. Across several rounds, check both spawn floors for players suspended under lights or trapped in ceilings after freeze time. Watch for stuck bots on ladders. Check the pool, diving boards and doors for regressions.
 
 The ZIP uses standard `/` separators and contains the map VPK. Add `-condebug` to Steam Launch Options to save diagnostics; the log is at `<CS2>/game/csgo/console.log`.
