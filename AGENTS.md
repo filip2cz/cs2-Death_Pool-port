@@ -9,6 +9,7 @@ This repository contains a port of the Death Pool map from the [CS:GO Workshop](
 - `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmap` — current editable Source 2 input. ResourceCompiler builds this file.
 - `content/csgo_addons/death_pool_port/maps/fy_death_pool.vmf` — decompiled and modified Source 1 VMF kept for reference. It is not a Source 2 map and ResourceCompiler cannot compile it directly.
 - `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/` — the six prefabs referenced by the VMAP. Keep all six when editing. The `fy_death_pool_nav_prefab.vmap` file provides the navigation seeds and `fy_death_pool_gameplay.vmap` contains the team spawns and diving board triggers.
+- `content/csgo_addons/death_pool_port/maps/prefabs/fy_death_pool/fy_death_pool_environment_prefab.vmap` — the rotating doors, their sound overrides, frames and pool geometry.
 - `content/csgo_addons/death_pool_port/materials/death_pool/` — the pool material, ripple height texture and matching normal texture. The lighting prefab also uses `lighting/postprocessing/fy_death_pool/underwater.vpost`.
 - `content/csgo_addons/death_pool_port/models/props_downtown/door_interior_112_01.vmdl` — shared by all eight rotating doors. It imports the render source `door_interior_112_01.smd` and the collision source `door_interior_112_01_physics.smd`. The matching frame is `door_metal_112.vmdl`.
 - `content/csgo_addons/death_pool_port/materials/`, `models/`, `sounds/`, `soundevents/`, and `lighting/postprocessing/` — source add-on assets.
@@ -24,7 +25,9 @@ After every project change, update **both this `AGENTS.md` and `README.md`** so 
 
 ## Build status
 
-The spawn height build finished on 2026-12-27 at 23:56 CET with **33 compiled, 0 failed, 1 skipped**. ResourceCompiler wrote and checked `fy_death_pool.vpk` (8,267,128 bytes, MD5 `98f28190b74b9e444f34a4053e53fff7`). The incremental build took 9.264 seconds. All 120 individual movement checks passed and no player got stuck in 751 local round-start checks. The Workshop spawn fix still needs a human playtest.
+The door sound build finished on 2026-12-28 at 13:00 CET with **33 compiled, 0 failed, 1 skipped**. ResourceCompiler wrote and checked `fy_death_pool.vpk` (8,267,246 bytes, MD5 `6b24cb65f68d80f792c787d29a576ec2`). The incremental build took 52.841 seconds. The local server emitted all 32 expected sound events for an open and close cycle across eight doors. Playback and volume still need a client listening test.
+
+The spawn height build finished on 2026-12-27 at 23:56 CET. Its VPK (MD5 `98f28190b74b9e444f34a4053e53fff7`) was the base for the door sound update. All 120 individual movement checks passed and no player got stuck in 751 local round-start checks. The user reports that the spawn issue appears resolved.
 
 The diving board build finished on 2026-12-27 at 23:40 CET. Its VPK (MD5 `63c475fe5c490b9c0fb62610590e6aa9`) was the base for the spawn fix. The user confirmed the diving boards work in game.
 
@@ -48,6 +51,22 @@ The map lighting prefab references `lighting/postprocessing/fy_death_pool/fy_dea
 ## Porting changes
 
 The original BSP was decompiled into 981 brushes and 505 entities. The VMF includes 114 configured lights, 8 added spawns for 20 players per team, and 16 diving board pads grouped under four `trigger_push` entities. Source1Import removed `func_areaportal`, `shadow_control`, and `water_lod_control`.
+
+### Door sounds
+
+The imported door model has no default sound assignments. All eight `prop_door_rotating` entities had empty sound overrides and the silent flag was off. The environment prefab now uses the stock wooden door events from CS2's `soundevents/game_sounds_world.vsndevts_c`, matching the rotating wooden door on Inferno.
+
+| Key | CS2 event | When it plays |
+| --- | --- | --- |
+| `soundmoveoverride` | `Door.wood_start_open` | Movement begins in either direction |
+| `soundopenoverride` | `Door.wood_full_open` | Fully open |
+| `soundcloseoverride` | `Door.wood_full_close` | Fully closed |
+
+Keep all three keys on nodes 907, 910, 911, 918, 919, 920, 964 and 965. The Source 1 reference VMF, shared door model, physics and add-on sound library were left alone. No additional audio files or runtime scripts are required.
+
+The local Casual server used a temporary `point_script` with bots as activators. SourceTV replays in `.work/door-sound/` capture a complete open and close cycle on each door. In `control.dem` the old doors moved without generating sound events. In `manual.dem` two `Use` inputs per door produced all 32 events. Explicit `Open` and `Close` inputs in `activation.dem` produced the same result. Check the door state transitions before counting events. A bare `ent_fire` command from the dedicated server console did not move the doors in this VM.
+
+The diagnostic under `.work/door-sound/check/` uses DemoFile.Game.Cs 0.47.1. The event names were checked against individual `server_snd_pos` calls. See `release/manual-events.csv` and `release/activation-events.csv` for the event IDs and positions. The shipped door records match the instrumented build apart from compiler numbering. The test scripts and temporary server copies were removed from the game paths.
 
 ### Diving boards
 
@@ -114,15 +133,15 @@ The Workshop Tools launcher's **Launch Tools** button crashes before the Asset B
 
 A portable CS2 Workshop Manager CLI v1.5.0 is installed outside the repository at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. It talks to the running Steam client and does not need the CS2 renderer. Steam must be running and logged into the intended publishing account. `contents --addon death_pool_port` reports 92 files / 18.12 MB. Temporary `_vrad3` outputs are excluded.
 
-The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Public**. The user explicitly requested keeping it Public. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00, the water update at 22:46, the bot update at 23:12 and the diving board update at 23:42. Steam confirmed the spawn fix on 2026-12-28 at 12:45 CET under manifest `3524866015632955317`. The CLI `list` command confirmed Public visibility and 18.13 MB. Use the existing ID, include `--visibility public` and verify with `list` after uploading.
+The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Public**. The user explicitly requested keeping it Public. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00, the water update at 22:46, the bot update at 23:12 and the diving board update at 23:42. On 2026-12-28 Steam confirmed the spawn fix at 12:45 CET and the door sound fix at 13:08 CET under manifest `36274754187043486`. The CLI `list` command confirmed Public visibility and 18.13 MB. Use the existing ID, include `--visibility public` and verify with `list` after uploading.
 
 ```powershell
-& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Lower all 40 team spawns to prevent players and bots getting stuck in ceilings or lights at round start.'
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Restore wood door movement, opening and closing sounds on all eight doors.'
 ```
 
 ### Map build
 
-For an incremental entity build, back up the full working VPK first. Copy the edited gameplay prefab into the matching Steam add-on path. Leave the last full working VPK in the Steam runtime and set the process-local Mesa variables shown in the door section. The diving board and spawn height builds used these options.
+For an incremental entity build, back up the full working VPK first. Copy the edited prefab into the matching Steam add-on path. Use the environment prefab for door sound changes and the gameplay prefab for spawn or diving board changes. Leave the last full working VPK in the Steam runtime and set the process-local Mesa variables shown in the door section. All three builds used these options.
 
 ```powershell
 $cs = 'C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive'
@@ -131,7 +150,7 @@ $map = "$cs\content\csgo_addons\death_pool_port\maps\fy_death_pool.vmap"
 if ($LASTEXITCODE -ne 0) { throw 'Map build failed' }
 ```
 
-Compare VPK entries before and after the incremental build. The spawn fix changed only `maps/fy_death_pool.vmap_c` and `maps/fy_death_pool/entities/default_ents.vents_c`. Only the 40 spawn Z coordinates changed in the decoded entity data. All 93 other entries retained their SHA-256 hashes, including the NAV and diving board models. See `.work/spawns/release/` for the dumps, file hashes, spawn list and `reachability.log`. All 800 directed routes between opposing starts still pass without ladders.
+Compare VPK entries before and after the incremental build. The door sound update changed only `maps/fy_death_pool.vmap_c` and `maps/fy_death_pool/entities/default_ents.vents_c`. The decoded entity data differs in exactly 24 sound fields. All 93 other entries retained their SHA-256 hashes, including the NAV and diving board models. See `.work/door-sound/release/` for the current dump and hashes. The preceding `.work/spawns/release/reachability.log` records 800 directed paths between opposing starts without ladders.
 
 For navigation changes, sync the navigation and gameplay prefabs and add `-nav` alongside `-entities -vpkincr`. The earlier bot release used those flags on the confirmed water build. Verify the NAV area count after compiling. The earlier empty NAV also compiled successfully.
 
@@ -185,7 +204,7 @@ Copy the resulting `game/csgo_addons/death_pool_port/models/props_downtown/door_
 
 ### Package verification
 
-Only the inner map VPK changed in the spawn release. All 92 file paths, sizes and SHA-256 hashes matched across the packed Workshop payload, Steam add-on, repository runtime and ZIP after upload. The ZIP is 13,816,798 bytes. For the Linux download check in README, hash `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` (19,002,028 bytes, SHA-256 `14a093547eb78274440c89671939330ccdfb74e6fac96fb34a9336384fa8a423`). The previous Workshop chunk has the same size. Refresh that hash and the Steam manifest ID after each upload.
+Only the inner map VPK changed in the door sound release. All 92 file paths, sizes and SHA-256 hashes matched across the packed Workshop payload, Steam add-on, repository runtime and ZIP after upload. The ZIP is 13,816,907 bytes. For the Linux download check in README, hash `game/csgo_addons/vpks/3864593697/3864593697_000.vpk` (19,002,146 bytes, SHA-256 `dfd305c1cb5c37151c568b3f463b92c9d97a64ca8a115cb6cf495569e0febd99`). Refresh that hash and the Steam manifest ID after each upload.
 
 ## Test on another PC
 
