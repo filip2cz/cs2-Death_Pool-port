@@ -58,7 +58,19 @@ All 40 spawn points have a two-way route to the house via either staircase. The 
 
 1. Subscribe to the **Public** [Death Pool (CS2 port)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) Workshop item.
 2. Let Steam finish downloading the Workshop content. Restart CS2 if it was open during the update.
-3. Choose **Play → Workshop Maps → Death Pool**, or run this in the CS2 console.
+3. As the lobby host, open **Play → Workshop Maps**, select **only Death Pool** and press **Go**.
+4. Choose **Casual** or **Competitive** and confirm. When several maps are selected, CS2 offers only their common modes. It can skip the prompt if only one mode is available.
+
+| Mode | Wins needed for an outright win | Regulation rounds | Switch sides |
+| --- | --- | --- | --- |
+| Casual | 8 | Up to 15 | No |
+| Competitive | 13 | Up to 24 | After 12 rounds |
+
+These are the stock settings tested on a local CS2 server. Either match can end early once a team clinches the win. Servers can override these rules. Death Pool keeps its weapon pickups and has no buy zones.
+
+**If the mode prompt is missing**, close CS2, restart Steam and try again with just Death Pool selected. On 2026-12-29 the Workshop mode tag changed from `Custom` to `Classic`. Previously CS2 automatically selected Custom, whose five-minute match timer could end a game after just a few rounds. Both Classic modes have that timer disabled. The change only affected Workshop metadata, so the file size and manifest stayed the same. The menu logic was checked against the installed CS2 scripts. The prompt still needs a check on a graphical client.
+
+For a direct console launch, use the following command. Use the Workshop menu above to choose the mode.
 
 ```text
 map_workshop 3864593697 fy_death_pool
@@ -107,10 +119,11 @@ The local ZIP launch method is still unresolved. On the Linux test PC, `map fy_d
 
 ## Publishing updates
 
-Steam must be running and signed into the publishing account before using the portable uploader at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. Keep the existing ID, set Public visibility explicitly and use a change note describing the update.
+Steam must be running and signed into the publishing account before using the portable uploader at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. For content updates, keep the existing ID, Public visibility and `Classic` mode tag. Set `$changeNote` to a description of the release first. For mode changes alone, see [Workshop modes and match length](AGENTS.md#workshop-modes-and-match-length).
 
 ```powershell
-& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Keep bots clear of the four poolside ladders by the team spawns. Players can still climb them as before.'
+if ([string]::IsNullOrWhiteSpace($changeNote)) { throw 'Set the release change note first.' }
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote $changeNote
 ```
 
 The packed Workshop payload, repository runtime and ZIP contain the same 93 files. Their paths, sizes and SHA-256 hashes matched after upload. The ZIP is 13,819,791 bytes.

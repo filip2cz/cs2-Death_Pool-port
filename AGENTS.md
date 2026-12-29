@@ -24,7 +24,11 @@ Edit source files under `content/`. Files under `game/` and the ZIP under `dist/
 
 After every project change, update **both this `AGENTS.md` and `README.md`** so they reflect the actual state. Include relevant changes to sources, build outputs, launch instructions, and known limitations. Do not describe planned or unverified work as complete.
 
+The reusable English porting guide now lives in a separate checkout at `C:\Users\admin\git\AI-CSGOtoCS2-MAP-PORT-PROMPT\CSGO-to-CS2-Map-Porting-Guide-for-AI-Agents.md`. Sections 8 and 12 cover match duration and Workshop mode selection.
+
 ## Build status
+
+The latest change was the [Workshop mode update](#workshop-modes-and-match-length) on 2026-12-29. It changed Steam metadata only. The spawn ladder build remains the current playable content.
 
 The spawn ladder build finished on 2026-12-28 at 18:01 CET. ResourceCompiler reported **77 compiled, 0 failed, 1 skipped** in 67.242 seconds and checked `fy_death_pool.vpk` (8,449,801 bytes, MD5 `f50ccb0ef8632cceee1af637081c8b44`). The separate script build produced the 6,214-byte `death_pool_bots.vjs_c` with no failures. See [Spawn ladders](#spawn-ladders) for the navigation checks and server tests.
 
@@ -122,6 +126,30 @@ The separate `pressureFinal-console.log` test drove bots at all 16 board approac
 
 The headless server logged the same three lightmap texture warnings as the baseline. All four baked lightmap textures match the previous release by SHA-256.
 
+### Workshop modes and match length
+
+On 2026-12-29 at 23:56:35 CET Steam accepted an edit to public item `3864593697`. The user wants the lobby host to pick a classic game mode. The previous `Custom` tag caused CS2 to start Custom automatically. Its five-minute limit for the entire match explains why the number of short rounds could vary. The add-on's `cfg/maps/death_pool_port.cfg` contains only a comment. Neither the map entities nor the bot script set a round or match limit.
+
+The following command changed the mode tag without uploading the map. In Manager CLI v1.5.0, `edit --tags` replaces the set of game modes and keeps the other tags. Keep `Classic` on future releases.
+
+```powershell
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' edit --id 3864593697 --tags Classic --visibility public
+```
+
+The CLI and Steam's published file details confirmed `[Cs2, Map, Classic]`, Public visibility and the same title. The manifest stayed at `142196308109699070`. The description, preview ID and package size matched the previous item. No source, runtime, Workshop content or ZIP rebuild was needed. Check the live tags to verify this change. A VPK hash alone cannot identify the menu choices.
+
+The installed `game/csgo/pak01_dir.vpk` contains `panorama/scripts/mainmenu_play.vts_c` and `panorama/scripts/popups/popup_workshop_mode_select.vts_c`. The first expands `Classic` to `casual,competitive` and intersects modes across selected maps. The popup applies a single mode automatically. In a test with simulated Panorama widgets and lobby callbacks, the installed functions skipped the dialog for the old tags, offered both choices for the live tags and submitted the selected mode in each case. See `.work/rounds/{before/public,current,menu-test}.json`. A real lobby still needs a graphical client check.
+
+| Mode | `game_type` / `game_mode` | `mp_timelimit` (minutes) | `mp_maxrounds` | Observed transition to intermission |
+| --- | --- | --- | --- | --- |
+| Custom (previous) | 3 / 0 | 5 | 0 | Fifth round ended at 3–2, about 329 seconds after warmup |
+| Casual | 0 / 0 | 0 | 15 | 8–0, no side switch |
+| Competitive | 0 / 1 | 0 | 24 | Switched sides after 12 rounds, then 13–0 |
+
+These are controlled local server runs. A temporary script awarded points and ended individual rounds. Custom alternated wins about 66 seconds apart. The Classic tests shortened delays and awarded every round to the same team across side changes. CS2 decided when to end the match with its own limits and `mp_match_can_clinch` enabled. Neither Classic mode has the Custom match timer. Both allow map weapons. Server overrides can change these defaults.
+
+See `.work/rounds/timeCustom-console.log`, `matchCasual-console.log` and `matchCompetitive-console.log`. Compare the first live round, scores and `Going to intermission`. The clean release also started under both mode configs in `shippingCasual-console.log` and `shippingCompetitive-console.log`. These local loads used `+map fy_death_pool`. The test server was stopped, probe files and temporary copies removed, and the original console log restored.
+
 ### Casual bots and spawn positions
 
 The original 834-byte NAV had zero areas. The first bot release added 12 `point_nav_walkable` entities and 1,787 areas. The current prefab keeps all 12 and adds three on the upper floor. The analyzed version 36.1 NAV embedded in the current VPK has 1,822 areas for one hull (332,465 bytes).
@@ -168,10 +196,13 @@ The Workshop Tools launcher's **Launch Tools** button crashes before the Asset B
 
 A portable CS2 Workshop Manager CLI v1.5.0 is installed outside the repository at `C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe`. It talks to the running Steam client and does not need the CS2 renderer. Steam must be running and logged into the intended publishing account. The current Workshop payload contains 93 files. Temporary `_vrad3` outputs are excluded.
 
-The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Custom]`, and visibility **Public**. The user explicitly requested keeping it Public. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00, the water update at 22:46, the bot update at 23:12 and the diving board update at 23:42. On 2026-12-28 Steam confirmed the spawn fix at 12:45 CET and the door sound fix at 13:08 CET under manifest `36274754187043486`. Steam confirmed the navigation update at 17:48:55 CET under manifest `794116224408542960`. Steam confirmed the spawn ladder update at 18:08:16 CET under manifest `142196308109699070`. The CLI `list` command confirmed Public visibility and 18.31 MB. Use the existing ID, include `--visibility public` and verify with `list` after uploading.
+The [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697) is ID `3864593697`, title `Death Pool (CS2 port)`, tags `[Cs2, Map, Classic]`, and visibility **Public**. The user explicitly requested keeping it Public. On 2026-12-27 the post-processing fix was published at 20:19 CET, the upright door at 20:42, the frame alignment at 21:00, the water update at 22:46, the bot update at 23:12 and the diving board update at 23:42. On 2026-12-28 Steam confirmed the spawn fix at 12:45 CET and the door sound fix at 13:08 CET under manifest `36274754187043486`. Steam confirmed the navigation update at 17:48:55 CET under manifest `794116224408542960`. Steam confirmed the spawn ladder update at 18:08:16 CET under manifest `142196308109699070`. The CLI `list` command confirmed Public visibility and 18.31 MB.
+
+For content updates, set `$changeNote` first. The uploader preserves existing tags when updating by ID without `--tags`. Verify the ID, Public visibility and `Classic` with `list` after uploading.
 
 ```powershell
-& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote 'Keep bots clear of the four poolside ladders by the team spawns. Players can still climb them as before.'
+if ([string]::IsNullOrWhiteSpace($changeNote)) { throw 'Set the release change note first.' }
+& 'C:\programs\CS2WorkshopManager\v1.5.0\CS2WorkshopManager-CLI.exe' upload --addon death_pool_port --id 3864593697 --visibility public --changenote $changeNote
 ```
 
 ### Map build
@@ -263,6 +294,8 @@ Extract `dist/death_pool_port-runtime.zip` into the CS2 `game/csgo_addons/` dire
 
 The local ZIP launch path remains unresolved. On the Linux test PC, `map fy_death_pool` returned `invalid map name`; `map_workshop death_pool_port fy_death_pool` then reported that the map was not installed. Do not claim that the local ZIP method works yet.
 
-For the confirmed launch path, subscribe to item `3864593697`, wait for Steam to finish downloading and start it from Workshop Maps or use `map_workshop 3864593697 fy_death_pool`. Check the installed version using README. In a local Casual match, join a team and check both automatic filling and the manual `bot_add_ct` and `bot_add_t` commands. Across several rounds, check both spawn floors for players suspended under lights or trapped in ceilings after freeze time. Watch both stairways, the house, the pool edges, the narrow bridges and the diving board approaches. Check that bots bypass both pairs of spawn ladders. Try climbing, swimming and using a board both as a player and while controlling a bot. Check the pool, diving boards and doors for regressions.
+Subscribe to item `3864593697`, wait for Steam and check the installed version using README. As host, select **only Death Pool** under **Play → Workshop Maps** and press **Go**. Check for both Casual and Competitive. Start each in a fresh lobby and compare the active settings with the table above. If the picker is missing, restart CS2 and Steam and recheck the published tags. A direct `map_workshop 3864593697 fy_death_pool` launch skips the menu test.
+
+In a local Casual match, join a team and check both automatic filling and the manual `bot_add_ct` and `bot_add_t` commands. Across several rounds, check both spawn floors for players suspended under lights or trapped in ceilings after freeze time. Watch both stairways, the house, the pool edges, the narrow bridges and the diving board approaches. Check that bots bypass both pairs of spawn ladders. Try climbing, swimming and using a board both as a player and while controlling a bot. Check the pool, diving boards and doors for regressions.
 
 The ZIP uses standard `/` separators and contains the map VPK. Add `-condebug` to Steam Launch Options to save diagnostics; the log is at `<CS2>/game/csgo/console.log`.
