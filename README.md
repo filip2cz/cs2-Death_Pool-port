@@ -2,6 +2,8 @@
 
 Play [Death Pool for CS2 on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864593697). This is a port of the [original CS:GO map](https://steamcommunity.com/sharedfiles/filedetails/?id=631383537). The add-on is `death_pool_port` and the map is `fy_death_pool`.
 
+The [square Workshop thumbnail](https://images.steamusercontent.com/ugc/11158016069578489333/E569A30C7FE8573CAD1C7E4503DD2CD4F6DF767D/) is a 1080 × 1080 crop of the first gallery screenshot. It retains the CS2 timer, score, health and team emblem. Both original widescreen screenshots remain in the gallery. The thumbnail update requires no map download.
+
 ## Port status
 
 Bots now route around the four ladders by the pool at the team spawns. They also avoid the water and all 16 diving boards. They can take either staircase to the upper hall with the small house. The AWP roof above it stays off their routes. Players can still swim, use the boards and climb the original ladders. Players have confirmed that the Workshop map loads and that rendering, door alignment, door sounds, water and diving boards work. A local CS2 dedicated server running Casual filled both teams automatically and accepted manual bot additions. See [Casual with bots](#casual-with-bots).

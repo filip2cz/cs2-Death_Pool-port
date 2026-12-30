@@ -28,7 +28,7 @@ The reusable English porting guide now lives in a separate checkout at `C:\Users
 
 ## Build status
 
-The latest change was the [Workshop mode update](#workshop-modes-and-match-length) on 2026-12-29. It changed Steam metadata only. The spawn ladder build remains the current playable content.
+The [Workshop thumbnail](#workshop-thumbnail) changed on 2026-12-30 following the [mode update](#workshop-modes-and-match-length) on 2026-12-29. Neither edit changed the map files. The spawn ladder build remains the current playable content.
 
 The spawn ladder build finished on 2026-12-28 at 18:01 CET. ResourceCompiler reported **77 compiled, 0 failed, 1 skipped** in 67.242 seconds and checked `fy_death_pool.vpk` (8,449,801 bytes, MD5 `f50ccb0ef8632cceee1af637081c8b44`). The separate script build produced the 6,214-byte `death_pool_bots.vjs_c` with no failures. See [Spawn ladders](#spawn-ladders) for the navigation checks and server tests.
 
@@ -125,6 +125,14 @@ On the original bot mesh, 13 of 82 bot starts after warmup ended up in water at 
 The separate `pressureFinal-console.log` test drove bots at all 16 board approaches and 12 exposed edges twice. All 56 runs stayed dry and clear of the launch triggers. Both tests used the same instrumented map with a separate probe script. Its NAV, bot script and all compiled models match the release byte for byte. Keep `spawn_probe_tmp` and other diagnostics out of both add-on trees. The shipped map has only the `death_pool_bots` script. It loaded in local Casual with five bots per side. The temporary server copies were removed and the prior console log restored. A human takeover still needs a client check.
 
 The headless server logged the same three lightmap texture warnings as the baseline. All four baked lightmap textures match the previous release by SHA-256.
+
+### Workshop thumbnail
+
+On 2026-12-30 at 12:16:13 CET Steam accepted the [square thumbnail](https://images.steamusercontent.com/ugc/11158016069578489333/E569A30C7FE8573CAD1C7E4503DD2CD4F6DF767D/) for public item `3864593697`. Preview ID `11158016069578489333` replaced the earlier widescreen preview `13728929661800249726`. The source is the [first gallery screenshot](https://images.steamusercontent.com/ugc/12410996430691500574/A9ACE364837D3CE3455BF19B8407316016619924/), `20261227225054_1.jpg`, listed at index 0 by Manager CLI v1.5.0 with `previews --id 3864593697`.
+
+Use the full height of the 1920 × 1080 original to preserve the timer, score, health and team emblem. Windows `System.Drawing.Bitmap.Clone` cropped 420 pixels from each side with rectangle `(420, 0, 1080, 1080)`. All 1,166,400 PNG pixels matched the source region. The command `edit --id 3864593697 --thumbnail <local-png> --visibility public` updated only the main preview. Leave `--thumbnail` out of future content uploads to keep it.
+
+Steam's published file details returned the new preview ID. The downloaded JPEG retained the square dimensions and HUD after compression. The public listing initially showed the previous thumbnail. Check the preview URL separately from the listing before retrying. Both gallery entries retained their order and URLs. The title, description, Public visibility, `Classic` tag and content manifest `142196308109699070` stayed the same. See `.work/workshop-thumbnail/death-pool-square-hud.png`, `published-square-hud.jpg` and `after-square.json` for the local crop, downloaded image and Steam metadata.
 
 ### Workshop modes and match length
 
